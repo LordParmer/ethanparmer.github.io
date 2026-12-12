@@ -1,0 +1,14 @@
+{{- /* PaperMod's social icons with readable names: the theme names links only
+  by a title-cased `name` ("Github", "Rss"). `title` in params.socialIcons
+  overrides the name shown to screen readers and on hover. */ -}}
+{{- $names := dict "github" "GitHub" "linkedin" "LinkedIn" "rss" "RSS feed" "x" "X" "mastodon" "Mastodon" }}
+<div class="social-icons" {{ with .align}}align="{{.}}" {{- end }}>
+    {{- range site.Params.socialIcons }}
+    {{- $label := .title | default (index $names (lower .name)) | default (.name | title) }}
+    {{- $external := not (hasPrefix .url "/") }}
+    <a href="{{ trim .url " " | safeURL }}" {{ if $external }}target="_blank" rel="noopener noreferrer me" {{ end }}
+        title="{{ $label }}" aria-label="{{ $label }}{{ if $external }} (opens in a new tab){{ end }}">
+        {{ partial "svg.html" . }}
+    </a>
+    {{- end }}
+</div>
