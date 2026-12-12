@@ -133,11 +133,13 @@ body {
 }
 
 /* Film grain over everything, like spray on a wall */
+/* Film grain on the page background, behind the content so it never sits
+   over text or the portrait */
 body::after {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 100;
+    z-index: -1;
     pointer-events: none;
     opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -521,7 +523,10 @@ code, pre, kbd {
 .hero-art.has-portrait {
     aspect-ratio: 3 / 4;
     max-height: 780px;
-    background: var(--theme);
+    /* The page grain, drawn here too and pinned to the viewport like the
+       page's, so it lines up and shows only where the photo is darker than
+       the page (the lighten blend keeps the face clean) */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.065'/%3E%3C/svg%3E") fixed, var(--theme);
     border: 0;
     border-radius: 0;
     -webkit-mask-image:
@@ -656,7 +661,7 @@ code, pre, kbd {
 /* ---------- Contact ---------- */
 
 .latest-note {
-    padding: 22px 0 0 104px;
+    padding: 22px 0 0;
     font-size: 15px;
     color: var(--secondary);
 }
@@ -734,35 +739,22 @@ code, pre, kbd {
     color: var(--secondary);
 }
 
-/* Numbered rows on the homepage */
-.main:has(.hero) {
-    counter-reset: post;
-}
-
+/* Post rows on the homepage: text, with the date (or the art) on the right */
 .main:has(.hero) .post-entry {
-    counter-increment: post;
     display: grid;
-    grid-template-columns: 80px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 24px;
     align-items: baseline;
 }
 
-.main:has(.hero) .post-entry::before {
-    content: counter(post, decimal-leading-zero);
-    grid-row: 1 / span 2;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-}
-
 .main:has(.hero) .post-entry .entry-content {
-    grid-column: 2;
+    grid-column: 1;
     max-width: 62ch;
     text-wrap: pretty;
 }
 
 .main:has(.hero) .post-entry .entry-footer {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     white-space: nowrap;
 }
@@ -833,19 +825,15 @@ code, pre, kbd {
 
 /* Homepage rows: number, text, thumbnail; the date moves under the summary */
 .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) {
-    grid-template-columns: 80px minmax(0, 1fr) 220px;
-}
-
-.main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover))::before {
-    grid-row: 1 / span 3;
+    grid-template-columns: minmax(0, 1fr) 220px;
 }
 
 .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) > * {
-    grid-column: 2;
+    grid-column: 1;
 }
 
 .main:has(.hero) .post-entry > :is(.post-art-card, .entry-cover) {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1 / span 3;
 }
 
@@ -902,10 +890,6 @@ code, pre, kbd {
         grid-column: 1 / -1;
         grid-row: 1;
         margin: 0 0 18px;
-    }
-
-    .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover))::before {
-        grid-row: 2 / span 3;
     }
 
     .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) .entry-footer {
@@ -1037,6 +1021,11 @@ code, pre, kbd {
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.footer a {
+    display: inline-block;
+    padding-block: 5px;
 }
 
 /* ---------- Callouts, tables and checklists in posts ---------- */
@@ -1222,25 +1211,16 @@ code, pre, kbd {
 }
 
 @media (max-width: 560px) {
-    /* Phones: post rows drop the number column so the art, title and
-       summary share one left edge */
+    /* Phones: post rows become one column, art first */
     .main:has(.hero) .post-entry,
     .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .main:has(.hero) .post-entry::before {
-        display: none;
     }
 
     .main:has(.hero) .post-entry > *,
     .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) > *,
     .main:has(.hero) .post-entry .entry-footer {
         grid-column: 1;
-    }
-
-    .latest-note {
-        padding-left: 0;
     }
 
     /* Room for the back-to-top button below the last buttons */
