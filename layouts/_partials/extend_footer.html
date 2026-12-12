@@ -9,3 +9,11 @@
 <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {{- end }}
 {{- end }}
+
+{{- /* PaperMod's smooth scroll cancels the default jump for "#" links, which
+  also stops the skip link moving focus. Move it to <main> ourselves. */}}
+<script>
+    document.querySelector('.skip-link')?.addEventListener('click', function () {
+        document.getElementById('main')?.focus({ preventScroll: true });
+    });
+</script>

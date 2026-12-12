@@ -4,6 +4,7 @@ description: Lead Data Engineer building Databricks lakehouses for regulated ind
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
+hiddenInRss: true
 ---
 
 I'm Ethan Parmer, a Lead Data Engineer who builds on **Databricks** for industries where data has to be right the first time: GxP-regulated healthcare and life sciences, and finance.
@@ -18,4 +19,4 @@ I hunger for a challenge and I'm always learning. If there's a messy migration, 
 
 ## Say hello
 
-Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or follow the writing via [RSS](/index.xml).
+Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or follow the writing via [RSS](/subscribe/).

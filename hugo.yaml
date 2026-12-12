@@ -100,7 +100,7 @@ params:
     - name: linkedin
       url: https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/
     - name: rss
-      url: /index.xml
+      url: /subscribe/
 
   fuseOpts:
     keys: [title, permalink, summary, content]
@@ -119,5 +119,5 @@ menu:
       weight: 30
     - identifier: rss
       name: RSS
-      url: /index.xml
+      url: /subscribe/
       weight: 40
