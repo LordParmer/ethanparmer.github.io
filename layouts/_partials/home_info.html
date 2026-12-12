@@ -1,12 +1,6 @@
 {{- with site.Params.hero }}
 <section class="hero" aria-label="Introduction">
   <div class="hero-copy">
-    <p class="hero-kicker">
-      <span class="chip">{{ .role }}</span>
-      {{- with .kicker }}
-      <span class="kicker-text">{{ . }}</span>
-      {{- end }}
-    </p>
     <h1 class="hero-title">{{ .title | markdownify }}</h1>
     <div class="hero-lead">{{ .lead | markdownify }}</div>
     {{- with .proof }}
@@ -55,41 +49,5 @@
     <figcaption><span>fig.01</span> generative study</figcaption>
     {{- end }}
   </figure>
-
-  <dl class="hero-meta">
-    {{- range .meta }}
-    <div>
-      <dt>{{ .label }}</dt>
-      <dd>
-        {{- with .items }}
-        {{- range $i, $item := . }}
-        {{- if $i }}<br>{{ end }}
-        {{- with $item.url }}
-        {{- if hasPrefix . "/" }}<a href="{{ . | relURL }}">{{ $item.name }} <span aria-hidden="true">&rarr;</span></a>
-        {{- else }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $item.name }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}
-        {{- else }}{{ $item.name }}{{ end }}
-        {{- end }}
-        {{- else }}{{ .value }}{{ end -}}
-      </dd>
-    </div>
-    {{- end }}
-  </dl>
 </section>
-
-<section class="focus" aria-labelledby="focus-title">
-  <h2 id="focus-title" class="section-label"><span aria-hidden="true">01</span> What I work on</h2>
-  <div class="focus-grid">
-    {{- range $f := .focus }}
-    <article class="focus-card">
-      <h3>{{ $f.title }}</h3>
-      <p>{{ $f.text }}</p>
-    </article>
-    {{- end }}
-  </div>
-</section>
-
-<div class="section-label latest-label">
-  <h2><span aria-hidden="true">02</span> Latest writing</h2>
-  <a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">&rarr;</span></a>
-</div>
 {{- end }}
