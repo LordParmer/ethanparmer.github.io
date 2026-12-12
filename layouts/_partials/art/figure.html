@@ -4,20 +4,21 @@
   no art. The art is decorative, so the alt text is empty.
   Each version is drawn twice, on ink and on paper; CSS shows the one that
   matches the theme. Both are lazy, so the browser only fetches the one
-  that is displayed.
+  that is displayed (has-paper is set here, not found with :has(), so the
+  ink copy is hidden before the browser can start loading it).
   Usage: partial "art/figure.html" (dict "page" . "variant" "card")
 */ -}}
 {{- with partialCached "art/spec.html" .page .page.Path }}
 {{- $versions := slice (dict "img" .image "tone" "ink") }}
 {{- with .paper }}{{ $versions = $versions | append (dict "img" . "tone" "paper") }}{{ end }}
 {{- if eq $.variant "header" }}
-<figure class="post-art post-art-header">
+<figure class="post-art post-art-header{{ if .paper }} has-paper{{ end }}">
   {{- range $versions }}
   {{- $sm := .img.Resize "720x webp q80" }}
   {{- $lg := .img.Process "webp q80" }}
   <img class="art-{{ .tone }}" src="{{ $lg.RelPermalink }}" srcset="{{ $sm.RelPermalink }} {{ $sm.Width }}w, {{ $lg.RelPermalink }} {{ $lg.Width }}w"
     sizes="(max-width: 768px) calc(100vw - 28px), 700px" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
-    alt="" loading="lazy" fetchpriority="high">
+    alt="" loading="lazy">
   {{- end }}
 </figure>
 {{- else }}
@@ -25,7 +26,7 @@
     where the lineage graph always is; same proportions as the share image.
     The link repeats the post's title link, so it is skipped by the keyboard
     and screen readers; it makes the art clickable like the rest of the row. */}}
-<a class="post-art post-art-card" href="{{ $.page.RelPermalink }}" tabindex="-1" aria-hidden="true">
+<a class="post-art post-art-card{{ if .paper }} has-paper{{ end }}" href="{{ $.page.RelPermalink }}" tabindex="-1" aria-hidden="true">
   {{- range $versions }}
   {{- $crop := .img.Crop "840x441 Right" }}
   {{- $sm := $crop.Resize "480x webp q76" }}

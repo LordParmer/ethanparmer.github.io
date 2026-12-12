@@ -1,5 +1,5 @@
 ---
-title: Subscribe
+title: Follow by RSS
 description: Follow new posts on Databricks in regulated industries in a feed reader.
 ShowToc: false
 ShowReadingTime: false

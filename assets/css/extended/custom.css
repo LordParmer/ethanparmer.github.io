@@ -268,7 +268,7 @@ code, pre, kbd {
     font-size: 15px;
     font-weight: 500;
     color: var(--primary);
-    border: 1px solid var(--control-border);
+    border-color: var(--control-border);
     border-radius: 2px;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
@@ -611,10 +611,9 @@ code, pre, kbd {
 
 .entry-footer,
 .post-meta {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
     color: var(--secondary);
 }
 
@@ -805,10 +804,8 @@ code, pre, kbd {
 }
 
 .post-tags a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 13px;
     border-radius: 2px;
     background: none;
     border: 1px solid var(--tertiary);
@@ -827,17 +824,14 @@ code, pre, kbd {
 }
 
 .toc summary {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .breadcrumbs {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 13px;
 }
 
 .footer {
@@ -866,10 +860,9 @@ code, pre, kbd {
 
 .callout-title {
     margin: 0 0 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
     color: var(--accent-2);
 }
 
@@ -888,11 +881,9 @@ code, pre, kbd {
 }
 
 .post-content table th {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--secondary);
 }
 
@@ -1055,8 +1046,7 @@ code, pre, kbd {
     white-space: normal;
 }
 
-/* The questions sit above the card's stretched link so each one is its own
-   target, landing on the heading that answers it */
+/* Each question is its own link, landing on the heading that answers it */
 .post-questions {
     position: relative;
     z-index: 1;
@@ -1089,11 +1079,11 @@ code, pre, kbd {
 /* Each piece of art comes drawn on ink and on paper (tools/post_art.py);
    show the one that matches the theme. Light is the default theme. */
 :root[data-theme="dark"] .post-art .art-paper,
-:root:not([data-theme="dark"]) .post-art:has(.art-paper) .art-ink {
+:root:not([data-theme="dark"]) .post-art.has-paper .art-ink {
     display: none;
 }
 
-:root:not([data-theme="dark"]) .post-art:has(.art-paper) {
+:root:not([data-theme="dark"]) .post-art.has-paper {
     background: var(--theme);
 }
 
@@ -1225,7 +1215,7 @@ code, pre, kbd {
     overflow: visible;
 }
 
-/* Phones: the logo and three menu items stay on one row */
+/* Phones: the logo and the menu items stay on one row */
 @media (max-width: 560px) {
     #menu a {
         font-size: 13px;
@@ -1358,8 +1348,8 @@ code, pre, kbd {
     }
 }
 
-/* Phones and tablets: the wide crop already frames the face, so zoom in less */
-@media (max-width: 900px) {
+/* Phones: the wide crop already frames the face, so zoom in less */
+@media (max-width: 560px) {
     :root[data-theme="light"] .has-portrait .hero-portrait {
         transform: scale(1.2);
         transform-origin: 45% 30%;
@@ -1429,7 +1419,76 @@ code, pre, kbd {
 
 /* Back-to-top: a visible edge on paper */
 .top-link {
-    border: 1px solid var(--control-border);
+    border-color: var(--control-border);
     background: var(--theme);
     color: var(--primary);
+}
+
+/* ---------- Fifth critique ---------- */
+
+/* Tablets: a taller frame so the crop holds the whole head, crown to chin */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        max-height: 440px;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        transform: none;
+    }
+}
+
+/* Phones: the questions are the way in, so the decorative art strip (a
+   duplicate of the title link) steps aside and the first question arrives
+   a screen sooner */
+@media (max-width: 560px) {
+    .writing .post-entry > .post-art-card {
+        display: none;
+    }
+}
+
+/* The lead's "an auditor's question" jumps to the questions */
+.hero-lead a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.hero-lead a:hover {
+    color: var(--accent);
+}
+
+/* Small phones: four menu items beside the wordmark need a tighter gap */
+@media (max-width: 400px) {
+    #menu,
+    .header-nav {
+        column-gap: 6px;
+    }
+
+    #menu a {
+        padding-inline: 1px;
+    }
+
+    .logo {
+        column-gap: 2px;
+    }
+}
+
+/* Light theme: the red callout title on its red tint needs a deeper red
+   to clear 4.5:1 */
+:root:not([data-theme="dark"]) .callout-gxp .callout-title {
+    color: #a11d12;
+}
+
+/* Search: a readable placeholder and a field edge that reaches 3:1 */
+.searchbox input {
+    border-color: var(--control-border);
+}
+
+.searchbox input::placeholder {
+    color: var(--secondary);
+    opacity: 1;
 }
