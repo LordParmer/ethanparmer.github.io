@@ -56,6 +56,22 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/fonts/inter-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/fonts/inter-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
     font-family: "JetBrains Mono";
     font-style: normal;
     font-weight: 400 500;
@@ -1197,10 +1213,7 @@ code, pre, kbd {
     text-wrap: pretty;
 }
 
-/* The higher credential leads; the second reads as supporting */
-.hero-proof li + li a {
-    color: var(--secondary);
-}
+
 
 /* Contact lost its label; keep the section's distance from the writing */
 .contact {
@@ -1612,4 +1625,91 @@ code, pre, kbd {
 .post-content table code {
     white-space: normal;
     overflow-wrap: anywhere;
+}
+
+/* ---------- Seventh critique ---------- */
+
+/* Laptops (1280x800, 1366x768, 1536x864): the hero buttons belong in the
+   first screen, so the headline steps down and the gaps tighten when the
+   window is short */
+@media (min-width: 901px) and (max-height: 900px) {
+    .hero {
+        padding-top: 32px;
+    }
+
+    .hero-title {
+        font-size: clamp(56px, 5.2vw, 76px);
+    }
+
+    .hero-lead {
+        margin: 20px 0 24px;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .hero-proof {
+        margin-bottom: 22px;
+    }
+}
+
+/* Light theme, desktop: the print sits level with the headline block, not
+   down by the buttons */
+@media (min-width: 901px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        align-self: center;
+        width: min(100%, 440px);
+    }
+}
+
+/* Tablets, both themes: a compact head-and-shoulders crop, the same shape
+   in ink and on paper, so the posts arrive half a screen sooner */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 440px);
+        aspect-ratio: 4 / 3;
+        max-height: none;
+        justify-self: start;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait,
+    .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+        transform: none;
+    }
+}
+
+/* Phones, light: the same 4:3 head-and-shoulders crop as tablets */
+@media (max-width: 560px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 320px);
+        aspect-ratio: 4 / 3;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+        transform: none;
+    }
+}
+
+/* Footer lines up with the page's left edge like everything above it */
+.footer {
+    text-align: start;
+}
+
+/* External-link arrow beside link text */
+.ext-arrow {
+    flex: none;
+    margin-inline-start: 6px;
+    vertical-align: baseline;
+}
+
+/* The RSS icon beside list titles: a full 24px target */
+.page-header a[href$="index.xml"],
+.rss-icon {
+    display: inline-flex;
+    min-width: 24px;
+    min-height: 24px;
+    align-items: center;
+    justify-content: center;
 }
