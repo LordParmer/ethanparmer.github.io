@@ -1816,3 +1816,58 @@ pre:hover .copy-code {
     color: #fff;
     border-color: var(--accent-fill);
 }
+
+/* ---------- Ninth critique ---------- */
+
+/* Light theme below 900px: the print stays print-sized, a square face crop
+   aligned with the text, rather than a full-width black block */
+@media (max-width: 900px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 300px);
+        aspect-ratio: 1 / 1;
+        justify-self: start;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 30%;
+        transform: scale(1.5);
+        transform-origin: 45% 34%;
+    }
+}
+
+@media (max-width: 560px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 260px);
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* Code copy button: legible at rest (solid fill, 7:1), a visible edge, a
+   focus ring that reads on the dark code block in both themes, and on
+   narrow screens room above the first line so it never covers code */
+.copy-code {
+    opacity: 1;
+    color: #f3f0e8;
+    background: #3a3b35;
+    border: 1px solid #8a8a80;
+}
+
+.copy-code:hover {
+    background: #4a4b44;
+}
+
+.copy-code:focus-visible {
+    outline-color: rgb(79, 214, 236);
+}
+
+@media (max-width: 700px) {
+    .post-content pre:has(.copy-code),
+    .post-content .highlight:has(.copy-code) pre {
+        padding-top: 36px;
+    }
+}
+
+/* Scrollable tables take focus; show it */
+.post-content table[tabindex]:focus-visible {
+    outline-offset: 2px;
+}

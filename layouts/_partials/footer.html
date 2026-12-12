@@ -92,6 +92,15 @@
 <script>
     // The theme marks the current page with a class only; say it to screen readers too
     document.querySelectorAll("#menu .active").forEach((el) => (el.closest("a") || el).setAttribute("aria-current", "page"));
+    // Wide tables scroll sideways in their own box: make that box reachable
+    // by keyboard and name it for screen readers
+    document.querySelectorAll(".post-content table").forEach((t) => {
+        if (t.scrollWidth > t.clientWidth) {
+            t.tabIndex = 0;
+            t.setAttribute("role", "region");
+            t.setAttribute("aria-label", "Table, scrolls sideways");
+        }
+    });
     // On a post, Posts is the current section
     if (!document.querySelector("#menu .active") && location.pathname.startsWith("/posts/")) {
         const posts = document.querySelector('#menu a[href$="/posts/"]');
