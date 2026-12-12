@@ -133,6 +133,9 @@
 
         const copybutton = document.createElement('button');
         copybutton.classList.add('copy-code');
+        copybutton.type = 'button';
+        // Announce the change from "copy" to "copied!" to screen readers
+        copybutton.setAttribute('aria-live', 'polite');
         copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
 
         function copyingDone() {

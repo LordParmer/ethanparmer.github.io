@@ -24,9 +24,7 @@ If there's a messy migration, a compliance puzzle or a pipeline nobody wants to 
 
 {{< writing >}}
 
-## Say hello
-
-Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or follow new posts [by RSS](/subscribe/).
+{{< contact >}}
 
 ## Colophon
 
