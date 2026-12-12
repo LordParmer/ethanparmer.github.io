@@ -3,7 +3,7 @@ title: "GxP-ready pipelines on Databricks: an ALCOA+ map"
 date: 2026-10-15
 draft: false
 tags: [databricks, gxp, data-integrity, delta-lake, unity-catalog]
-description: "Delta history is not an audit trail. How ALCOA+ maps onto Databricks, what to configure, and where the platform stops."
+description: "Delta history is not an audit trail. How ALCOA+, the regulators' data-integrity principles, maps onto Databricks, what to configure, and where the platform stops."
 # Auditor questions this post answers, shown under it on the home page.
 # Each anchor is the id of the heading that answers it.
 questions:

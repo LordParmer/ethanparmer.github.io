@@ -56,6 +56,22 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/fonts/inter-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/fonts/inter-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
     font-family: "JetBrains Mono";
     font-style: normal;
     font-weight: 400 500;
@@ -506,22 +522,26 @@ code, pre, kbd {
     display: none;
 }
 
-/* On paper the fade turns grey, so light mode shows the photo as a mounted
-   print: a white mat and a hairline edge, sized to end level with the hero
-   buttons instead of running past the fold as a black slab. */
+/* On paper the fade turns grey, and the photo is lit low against black with
+   a black suit, so it can't be keyed out either. Light mode instead crops in
+   to the face, which is the lit part, so little of the black is left: a
+   small dark plate with a hairline edge, no mat and no shadow. */
 :root[data-theme="light"] .hero-art.has-portrait {
     aspect-ratio: 4 / 5;
     max-height: none;
-    width: min(100%, 496px);
+    width: min(100%, 400px);
     justify-self: end;
     background: #0b0c0f;
     -webkit-mask-image: none;
     mask-image: none;
-    border: 12px solid #fbfaf6;
+    border: 0;
     border-radius: 2px;
-    box-shadow:
-        0 0 0 1px var(--border),
-        0 30px 50px -36px rgba(19, 19, 19, 0.5);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+:root[data-theme="light"] .has-portrait .hero-portrait {
+    transform: scale(1.5);
+    transform-origin: 45% 36%;
 }
 
 .has-portrait .hero-portrait {
@@ -607,23 +627,16 @@ code, pre, kbd {
 
 .entry-footer,
 .post-meta {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
     color: var(--secondary);
-}
-
-/* Post rows on the homepage: text {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 24px;
-    align-items: baseline;
 }
 
 /* ---------- Post art (tools/post_art.py, layouts/_partials/art/) ---------- */
 
 .post-art {
+    display: block;
     margin: 0;
     overflow: hidden;
     aspect-ratio: 1200 / 630;
@@ -685,13 +698,13 @@ code, pre, kbd {
     margin-top: 6px;
 }
 
-/* At the top of a post. On ink the art's background is the page colour, so
-   the edges fade and the streams run off into the page; on paper it is a print. */
+/* At the top of a post. The art's background is the page colour in both
+   themes, so the edges fade and the streams run off into the page. */
 .post-art-header {
     margin: 8px 0 36px;
 }
 
-:root[data-theme="dark"] .post-art-header {
+.post-art-header {
     -webkit-mask-image:
         linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
         linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
@@ -702,10 +715,6 @@ code, pre, kbd {
     mask-composite: intersect;
 }
 
-:root[data-theme="light"] .post-art-header {
-    border-radius: 3px;
-    box-shadow: 0 28px 60px -32px rgba(19, 19, 19, 0.45);
-}
 
 @media (max-width: 900px) {
     .post-entry:has(> :is(.post-art-card, .entry-cover)) {
@@ -811,10 +820,8 @@ code, pre, kbd {
 }
 
 .post-tags a {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 13px;
     border-radius: 2px;
     background: none;
     border: 1px solid var(--tertiary);
@@ -833,17 +840,14 @@ code, pre, kbd {
 }
 
 .toc summary {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .breadcrumbs {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 13px;
 }
 
 .footer {
@@ -872,10 +876,9 @@ code, pre, kbd {
 
 .callout-title {
     margin: 0 0 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
     color: var(--accent-2);
 }
 
@@ -894,11 +897,9 @@ code, pre, kbd {
 }
 
 .post-content table th {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--secondary);
 }
 
@@ -984,10 +985,6 @@ code, pre, kbd {
 }
 
 @media (max-width: 560px) {
-    /* Phones: post rows become one column {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     /* Room for the back-to-top button below the last buttons */
     .contact-body {
         padding-bottom: 72px;
@@ -1025,7 +1022,6 @@ code, pre, kbd {
         width: 100%;
         margin-inline: 0;
         justify-self: stretch;
-        border-width: 8px;
     }
 }
 
@@ -1066,8 +1062,7 @@ code, pre, kbd {
     white-space: normal;
 }
 
-/* The questions sit above the card's stretched link so each one is its own
-   target, landing on the heading that answers it */
+/* Each question is its own link, landing on the heading that answers it */
 .post-questions {
     position: relative;
     z-index: 1;
@@ -1097,15 +1092,14 @@ code, pre, kbd {
     color: var(--accent);
 }
 
-/* Light theme: the art is drawn on ink; inverting it (and turning the hue
-   back) gives paper-toned art with dark lines and a deep red path */
-:root[data-theme="light"] .post-art-card img {
-    filter: invert(1) hue-rotate(180deg) contrast(1.25);
-    mix-blend-mode: multiply;
+/* Each piece of art comes drawn on ink and on paper (tools/post_art.py);
+   show the one that matches the theme. Light is the default theme. */
+:root[data-theme="dark"] .post-art .art-paper,
+:root:not([data-theme="dark"]) .post-art.has-paper .art-ink {
+    display: none;
 }
 
-:root[data-theme="light"] .post-art-card,
-:root[data-theme="light"] .post-art-card .post-art {
+:root:not([data-theme="dark"]) .post-art.has-paper {
     background: var(--theme);
 }
 
@@ -1219,15 +1213,11 @@ code, pre, kbd {
     text-wrap: pretty;
 }
 
-/* The higher credential leads; the second reads as supporting */
-.hero-proof li + li a {
-    color: var(--secondary);
-}
+
 
 /* Contact lost its label; keep the section's distance from the writing */
 .contact {
     margin-top: 72px;
-    border-top: 1px solid var(--border);
 }
 
 .writing .entry-content,
@@ -1238,7 +1228,7 @@ code, pre, kbd {
     overflow: visible;
 }
 
-/* Phones: the logo and three menu items stay on one row */
+/* Phones: the logo and the menu items stay on one row */
 @media (max-width: 560px) {
     #menu a {
         font-size: 13px;
@@ -1252,4 +1242,632 @@ code, pre, kbd {
     .header-nav {
         column-gap: 10px;
     }
+}
+
+/* ---------- Fourth critique: the questions are the way in ---------- */
+
+/* The section heading outranks the post titles under it */
+.writing .section-label {
+    padding-bottom: 18px;
+}
+
+.writing .section-label h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.6vw, 44px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+/* Art and title are the row's links; the title only lights up for itself */
+.writing .post-art-card {
+    position: relative;
+    z-index: 1;
+}
+
+.writing .post-entry:is(:hover, :focus-within) .entry-header h3 {
+    color: var(--primary);
+}
+
+.writing .entry-header h3 a {
+    color: inherit;
+    border-radius: 2px;
+}
+
+.writing .entry-header h3 a:is(:hover, :focus-visible),
+.writing .post-entry:has(.post-art-card:hover) .entry-header h3 a {
+    color: var(--accent);
+}
+
+/* Questions look like links without hover, as on phones */
+.post-questions li:last-child {
+    border-bottom: 0;
+}
+
+.post-questions a {
+    padding: 14px 0;
+}
+
+.post-questions a span {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: auto;
+}
+
+.post-questions a:is(:hover, :focus-visible) span {
+    text-decoration-thickness: 2px;
+}
+
+/* In the post: the heading a question lands on keeps a little air above
+   it, repeats the question, and is marked for a moment on arrival */
+.post-content :is(h2, h3) {
+    scroll-margin-top: 32px;
+}
+
+.heading-question {
+    margin: -4px 0 18px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--secondary);
+    text-wrap: balance;
+}
+
+.heading-question::before {
+    content: "\201C";
+}
+
+.heading-question::after {
+    content: "\201D";
+}
+
+.post-content :is(h2, h3):target,
+.post-content :is(h2, h3):target + .heading-question {
+    animation: arrived 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes arrived {
+    from {
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 10px var(--accent-soft);
+    }
+    to {
+        background-color: transparent;
+        box-shadow: 0 0 0 10px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-content :is(h2, h3):target,
+    .post-content :is(h2, h3):target + .heading-question {
+        animation: none;
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 10px var(--accent-soft);
+    }
+}
+
+/* The art zooms when it is the thing being pointed at, not the whole row */
+.writing .post-entry:hover > .post-art-card img {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .writing .post-entry > .post-art-card:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* Phones: the wide crop already frames the face, so zoom in less */
+@media (max-width: 560px) {
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        transform: scale(1.2);
+        transform-origin: 45% 30%;
+    }
+}
+
+/* ---------- Fourth critique, second pass ---------- */
+
+/* Phones and tablets: proof and the main button come first; the portrait
+   follows the buttons as a compact head-and-shoulders crop, so the posts
+   arrive sooner too */
+@media (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        order: 1;
+        aspect-ratio: 16 / 10;
+        max-height: 300px;
+        width: 100%;
+        margin-inline: 0;
+        justify-self: stretch;
+    }
+
+    .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+    }
+
+    .hero {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-title {
+        font-size: clamp(38px, 10.4vw, 46px);
+    }
+
+    .hero-lead {
+        margin: 20px 0 24px;
+        font-size: 17px;
+    }
+
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        max-height: 200px;
+    }
+}
+
+/* Desktop: the writing is a reading column, so its rules end with the text
+   instead of running on past it */
+@media (min-width: 901px) {
+    .writing {
+        max-width: 900px;
+    }
+}
+
+/* Phones: the art is a strip, not a poster above each post */
+@media (max-width: 560px) {
+    .writing .post-entry > .post-art-card {
+        aspect-ratio: 3 / 1;
+        margin: 0 0 16px;
+    }
+
+    .writing .post-art-card img {
+        object-position: 100% 50%;
+    }
+}
+
+/* Back-to-top: a visible edge on paper */
+.top-link {
+    border: 1px solid var(--control-border);
+    background: var(--theme);
+    color: var(--primary);
+}
+
+/* ---------- Fifth critique ---------- */
+
+/* Tablets: a taller frame so the crop holds the whole head, crown to chin */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        max-height: 440px;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        transform: none;
+    }
+}
+
+/* Phones: the questions are the way in, so the decorative art strip (a
+   duplicate of the title link) steps aside and the first question arrives
+   a screen sooner */
+@media (max-width: 560px) {
+    .writing .post-entry > .post-art-card {
+        display: none;
+    }
+}
+
+/* The lead's "an auditor's question" jumps to the questions */
+.hero-lead a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.hero-lead a:hover {
+    color: var(--accent);
+}
+
+/* Small phones: four menu items beside the wordmark need a tighter gap */
+@media (max-width: 400px) {
+    #menu,
+    .header-nav {
+        column-gap: 6px;
+    }
+
+    #menu a {
+        padding-inline: 1px;
+    }
+
+    .logo {
+        column-gap: 2px;
+    }
+}
+
+/* Light theme: the red callout title on its red tint needs a deeper red
+   to clear 4.5:1 */
+:root:not([data-theme="dark"]) .callout-gxp .callout-title {
+    color: #a11d12;
+}
+
+/* Search: a readable placeholder and a field edge that reaches 3:1 */
+.searchbox input {
+    border-color: var(--control-border);
+}
+
+.searchbox input::placeholder {
+    color: var(--secondary);
+    opacity: 1;
+}
+
+/* ---------- Sixth critique ---------- */
+
+/* Light theme below desktop: the portrait stays a print, as on desktop,
+   instead of a full-width black band */
+@media (max-width: 900px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 400px);
+        aspect-ratio: 4 / 5;
+        max-height: none;
+        justify-self: start;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 30%;
+        transform: scale(1.5);
+        transform-origin: 45% 36%;
+    }
+}
+
+@media (max-width: 560px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 280px);
+    }
+
+    /* The questions come straight after each title */
+    .writing .entry-header { order: 0; }
+    .writing .post-questions { order: 1; margin-top: 14px; }
+    .writing .entry-content { order: 2; margin-top: 18px; }
+    .writing .entry-footer { order: 3; }
+
+    .writing .section-label {
+        margin-top: 40px;
+    }
+
+    /* Thumb-sized credential links */
+    .hero-proof a {
+        min-height: 44px;
+    }
+
+    .hero-proof ul {
+        gap: 0 18px;
+    }
+}
+
+/* About: the credentials and the posts, as on the home page */
+.post-content .hero-proof {
+    margin: 28px 0 8px;
+}
+
+.post-content .hero-proof ul {
+    margin: 0;
+    padding: 0;
+}
+
+.post-content .hero-proof li {
+    margin: 0;
+}
+
+.writing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.post-content .writing-list li {
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.writing-list a {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.25;
+    color: var(--primary);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+
+.writing-list a:hover {
+    color: var(--accent);
+}
+
+.writing-list span {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    color: var(--secondary);
+}
+
+/* Code comments: the highlighter's #75715e is 3.6:1 on the code background;
+   a lighter olive keeps the hue and reaches 6.6:1 */
+.post-content pre span[style*="#75715e"] {
+    color: #a39e86 !important;
+}
+
+/* Phones: the current page is underlined, not bolded, so the menu keeps
+   the width it has on the home page and stays on one row */
+@media (max-width: 400px) {
+    .menu .active {
+        position: relative;
+        font-weight: 400;
+    }
+
+    /* The slash sits in the gap before the item instead of widening it */
+    #menu .active::before {
+        position: absolute;
+        right: 100%;
+        margin-inline-end: 1px;
+    }
+}
+
+/* Wide reference tables wrap their code instead of scrolling on desktop */
+.post-content table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Seventh critique ---------- */
+
+/* Laptops (1280x800, 1366x768, 1536x864): the hero buttons belong in the
+   first screen, so the headline steps down and the gaps tighten when the
+   window is short */
+@media (min-width: 901px) and (max-height: 900px) {
+    .hero {
+        padding-top: 32px;
+    }
+
+    .hero-title {
+        font-size: clamp(56px, 5.2vw, 76px);
+    }
+
+    .hero-lead {
+        margin: 20px 0 24px;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .hero-proof {
+        margin-bottom: 22px;
+    }
+}
+
+/* Light theme, desktop: the print sits level with the headline block, not
+   down by the buttons */
+@media (min-width: 901px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        align-self: center;
+        width: min(100%, 440px);
+    }
+}
+
+/* Tablets, both themes: a compact head-and-shoulders crop, the same shape
+   in ink and on paper, so the posts arrive half a screen sooner */
+@media (min-width: 561px) and (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 440px);
+        aspect-ratio: 4 / 3;
+        max-height: none;
+        justify-self: start;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait,
+    .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+        transform: none;
+    }
+}
+
+/* Phones, light: the same 4:3 head-and-shoulders crop as tablets */
+@media (max-width: 560px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 320px);
+        aspect-ratio: 4 / 3;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+        transform: none;
+    }
+}
+
+/* Footer lines up with the page's left edge like everything above it */
+.footer {
+    text-align: start;
+}
+
+/* External-link arrow beside link text */
+.ext-arrow {
+    flex: none;
+    margin-inline-start: 6px;
+    vertical-align: baseline;
+}
+
+/* The RSS icon beside list titles: a full 24px target */
+.page-header a[href$="index.xml"],
+.rss-icon {
+    display: inline-flex;
+    min-width: 24px;
+    min-height: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Eighth critique ---------- */
+
+/* The home footer shares the wide column's left edge; elsewhere it already
+   matches the reading column */
+body:has(.hero) .footer {
+    max-width: calc(var(--wide-width) + var(--gap) * 2);
+}
+
+/* Short laptop windows (1366x768 with browser chrome is ~657px tall): the
+   whole primary button still fits in the first screen, in both themes */
+@media (min-width: 901px) and (max-height: 720px) {
+    .hero {
+        padding-top: 20px;
+    }
+
+    .hero-title {
+        font-size: clamp(50px, 4.6vw, 64px);
+    }
+
+    .hero-lead {
+        margin: 16px 0 20px;
+    }
+
+    .hero-proof {
+        margin-bottom: 18px;
+        padding-block: 8px;
+    }
+}
+
+/* Desktop dark: the portrait never makes the hero taller than the window,
+   so it can't push the buttons below the fold */
+@media (min-width: 901px) {
+    .hero-art.has-portrait {
+        max-height: calc(100vh - 120px);
+    }
+}
+
+/* Code copy button: always there (not hover-only), for keyboard and touch */
+.copy-code {
+    display: block;
+    opacity: 0.7;
+    border: 0;
+    cursor: pointer;
+}
+
+.copy-code:is(:hover, :focus-visible),
+pre:hover .copy-code {
+    opacity: 1;
+}
+
+/* Tablets and phones: the portrait fills the column in both themes, as a
+   wide head-and-shoulders crop */
+@media (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: none;
+        justify-self: stretch;
+    }
+
+    .has-portrait .hero-portrait,
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 26%;
+        transform: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Post rows: title, date, then the questions; the description is on
+       the post itself */
+    .writing .entry-footer { order: 1; margin-top: 6px; }
+    .writing .post-questions { order: 2; }
+    .writing .entry-content { display: none; }
+
+    .hero-lead {
+        font-size: 16px;
+        line-height: 1.55;
+    }
+}
+
+/* About: the contact section closes the page as it does at home */
+.post-content .contact {
+    margin-top: 56px;
+}
+
+.post-content .contact .btn {
+    color: var(--primary);
+    text-decoration: none;
+    border: 1px solid var(--control-border);
+}
+
+.post-content .contact .btn-primary,
+.post-content .contact .btn-primary:hover {
+    color: #fff;
+    border-color: var(--accent-fill);
+}
+
+/* ---------- Ninth critique ---------- */
+
+/* Light theme below 900px: the print stays print-sized, a square face crop
+   aligned with the text, rather than a full-width black block */
+@media (max-width: 900px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 300px);
+        aspect-ratio: 1 / 1;
+        justify-self: start;
+    }
+
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        object-position: 50% 30%;
+        transform: scale(1.5);
+        transform-origin: 45% 34%;
+    }
+}
+
+@media (max-width: 560px) {
+    :root[data-theme="light"] .hero-art.has-portrait {
+        width: min(100%, 260px);
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* Code copy button: legible at rest (solid fill, 7:1), a visible edge, a
+   focus ring that reads on the dark code block in both themes, and on
+   narrow screens room above the first line so it never covers code */
+.copy-code {
+    opacity: 1;
+    color: #f3f0e8;
+    background: #3a3b35;
+    border: 1px solid #8a8a80;
+}
+
+.copy-code:hover {
+    background: #4a4b44;
+}
+
+.copy-code:focus-visible {
+    outline-color: rgb(79, 214, 236);
+}
+
+@media (max-width: 700px) {
+    .post-content pre:has(.copy-code),
+    .post-content .highlight:has(.copy-code) pre {
+        padding-top: 36px;
+    }
+}
+
+/* Scrollable tables take focus; show it */
+.post-content table[tabindex]:focus-visible {
+    outline-offset: 2px;
 }

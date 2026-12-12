@@ -3,4 +3,38 @@
   body sans, latin subset. */}}
 <link rel="preload" href="{{ "fonts/instrument-serif-400-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Posts set code in mono and repeat auditor questions in the italic
+  serif; preloading both stops headings moving when they swap in, so a
+  question link lands where it should on a cold load. */}}
+{{- if and .IsPage (in site.Params.mainSections .Section) }}
+<link rel="preload" href="{{ "fonts/jetbrains-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/instrument-serif-400-italic-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 {{- partialCached "brand-images.html" . "brand-images" }}
+
+{{- /* A post's header art comes in an ink and a paper version, both lazy so
+  only the one on show downloads. Lazy is late for an image at the top of
+  the page, so preload the version for the current theme here: the theme is
+  already set on <html> by the script in head.html. */}}
+{{- if .IsPage }}
+{{- with partialCached "art/spec.html" . .Path }}
+{{- $ink := .image.Resize "720x webp q80" }}{{ $inkLg := .image.Process "webp q80" }}
+{{- $paper := false }}{{ $paperLg := false }}
+{{- with .paper }}{{ $paper = .Resize "720x webp q80" }}{{ $paperLg = .Process "webp q80" }}{{ end }}
+<script>
+    (() => {
+        const paper = {{ if $paper }}document.documentElement.dataset.theme !== "dark"{{ else }}false{{ end }};
+        const set = paper
+            ? [{{ with $paper }}{{ .RelPermalink }}{{ end }}, {{ with $paperLg }}{{ .RelPermalink }}{{ end }}]
+            : [{{ $ink.RelPermalink }}, {{ $inkLg.RelPermalink }}];
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.fetchPriority = "high";
+        link.imageSrcset = `${set[0]} 720w, ${set[1]} 1200w`;
+        link.imageSizes = "(max-width: 768px) calc(100vw - 28px), 700px";
+        document.head.appendChild(link);
+    })();
+</script>
+{{- end }}
+{{- end }}

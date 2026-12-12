@@ -55,16 +55,18 @@ params:
   hero:
     title: Databricks lakehouses for GxP and finance, *built* to answer auditors.
     lead: >
-      I'm a lead data engineer for teams in regulated industries, where every
-      pipeline has to be correct, traceable and ready for inspection. Each post here starts
-      from **an auditor's question** and answers it with configuration
+      I'm Ethan Parmer, a lead data engineer for teams in regulated industries, where every
+      pipeline has to be correct, traceable and ready for inspection, whether
+      under GxP (the good-practice rules for medicines and medical devices) or
+      financial regulation. Each post here starts
+      from [an auditor's question](#writing-title) and answers it with configuration
       tested in a real workspace.
     # Portrait under assets/, rendered in greyscale and blended into the page.
     # Leave empty to show a generative study (assets/js/hero-art.js) instead.
     image: images/portrait.jpg
     # Primary button: the post to start with, named in the label.
     start:
-      label: Start with the ALCOA+ map
+      label: Start with GxP-ready pipelines
       post: /posts/gxp-ready-pipelines-on-databricks
     # Credentials shown under the hero text, strongest first. Each url should
     # open the issuer's verification page.
@@ -99,7 +101,12 @@ menu:
       name: About
       url: /about/
       weight: 30
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 35
+    # "RSS", not "Subscribe": there is no email list, only the feed
     - identifier: rss
-      name: Subscribe
+      name: RSS
       url: /subscribe/
       weight: 40

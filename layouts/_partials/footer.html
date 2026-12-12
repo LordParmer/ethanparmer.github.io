@@ -1,5 +1,7 @@
 {{- /* PaperMod's footer.html (theme commit d376885): the "Powered by" credit
-  moved to the About page's colophon, and the footer links to Subscribe.
+  moved to the About page's colophon, the footer links to GitHub (RSS
+  is already in the menu and the contact section), and the theme toggle's
+  label names the theme it switches to.
   Keep in step with the theme when updating it. */ -}}
 {{- if not (.Param "hideFooter") }}
 <footer class="footer">
@@ -18,7 +20,9 @@
     {{- end }}
 
     {{- /* Theme credit lives in the About page's colophon instead */}}
-    <a href="{{ "subscribe/" | relURL }}">Subscribe</a>
+    {{- with site.Params.contact.github }}
+    <a href="{{ . }}" target="_blank" rel="noopener me">Code on GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="ext-arrow" aria-hidden="true" viewBox="0 0 12 12" width="11" height="11"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    {{- end }}
 </footer>
 {{- end }}
 
@@ -86,16 +90,47 @@
 
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
+    // The theme marks the current page with a class only; say it to screen readers too
+    document.querySelectorAll("#menu .active").forEach((el) => (el.closest("a") || el).setAttribute("aria-current", "page"));
+    // Wide tables scroll sideways in their own box: make that box reachable
+    // by keyboard and name it for screen readers
+    document.querySelectorAll(".post-content table").forEach((t) => {
+        if (t.scrollWidth > t.clientWidth) {
+            t.tabIndex = 0;
+            t.setAttribute("role", "region");
+            t.setAttribute("aria-label", "Table, scrolls sideways");
         }
-    })
+    });
+    // On a post, Posts is the current section
+    if (!document.querySelector("#menu .active") && location.pathname.startsWith("/posts/")) {
+        const posts = document.querySelector('#menu a[href$="/posts/"]');
+        if (posts) {
+            posts.setAttribute("aria-current", "true");
+            posts.querySelector("span")?.classList.add("active");
+        }
+    }
+</script>
+<script>
+    (() => {
+        const toggle = document.getElementById("theme-toggle");
+        const html = document.querySelector("html");
+        const label = () => {
+            const next = html.dataset.theme === "dark" ? "light" : "dark";
+            toggle.setAttribute("aria-label", `Switch to ${next} theme`);
+            toggle.title = `Switch to ${next} theme (Alt + T)`;
+        };
+        label();
+        toggle.addEventListener("click", () => {
+            if (html.dataset.theme === "dark") {
+                html.dataset.theme = 'light';
+                localStorage.setItem("pref-theme", 'light');
+            } else {
+                html.dataset.theme = 'dark';
+                localStorage.setItem("pref-theme", 'dark');
+            }
+            label();
+        })
+    })();
 
 </script>
 {{- end }}
@@ -107,6 +142,9 @@
 
         const copybutton = document.createElement('button');
         copybutton.classList.add('copy-code');
+        copybutton.type = 'button';
+        // Announce the change from "copy" to "copied!" to screen readers
+        copybutton.setAttribute('aria-live', 'polite');
         copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
 
         function copyingDone() {

@@ -5,9 +5,12 @@ ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
 hiddenInRss: true
+hideMeta: true
 ---
 
 I'm Ethan Parmer, a Lead Data Engineer who builds on **Databricks** for industries where data has to be right the first time: GxP-regulated healthcare and life sciences, and finance.
+
+{{< proof >}}
 
 ## What I do
 
@@ -15,11 +18,13 @@ Most of my work lives in the lakehouse: medallion architectures, Delta Lake, Uni
 
 ## What drives me
 
-I hunger for a challenge and I'm always learning. If there's a messy migration, a compliance puzzle or a pipeline nobody wants to touch, that's usually where you'll find me. This site is where I write up what I learn along the way.
+If there's a messy migration, a compliance puzzle or a pipeline nobody wants to touch, that's usually where you'll find me. This site is where I write up what I learn along the way.
 
-## Say hello
+## Writing
 
-Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or [subscribe](/subscribe/) to new posts.
+{{< writing >}}
+
+{{< contact >}}
 
 ## Colophon
 

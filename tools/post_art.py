@@ -6,7 +6,8 @@ in the topic colour. No paint splatter, drips, glows, dots or rings: next to
 the portrait they read as blood or a gun sight.
 
 Hugo turns each PNG into the post's list thumbnail, its header image and its
-share image (layouts/_partials/art/). The PNGs are committed, so a Hugo build
+share image (layouts/_partials/art/). Each post also gets NAME.paper.png, the same drawing in
+dark ink on paper, which the light theme shows instead. The PNGs are committed, so a Hugo build
 needs nothing but Hugo; the deploy workflow also runs this script first, so a
 post pushed without its art still gets it.
 
@@ -45,11 +46,15 @@ OUT = ROOT / "assets" / "images" / "art"
 MANIFEST = OUT / "manifest.json"
 
 # Bump after changing the drawing code to redraw every post.
-VERSION = 3
+VERSION = 4
 
 W, H = 1200, 630
 BACKGROUND = "#0b0c0f"
 INK = "#eceae4"
+# The paper version (light theme): the same drawing in dark ink on the light
+# page colour, with the grey strokes heavier, since thin dark lines on paper
+# read fainter than thin light lines on ink.
+PAPER, PAPER_INK = "#f3f0e8", "#131313"
 RED, CYAN, GOLD = "#ff3b2b", "#4fd6ec", "#f2c14e"
 
 # Path colour and in-transit colour per topic. The first topic that
@@ -285,14 +290,25 @@ def table(canvas, x, y, s, color, alpha, filled):
     canvas.paint(m, color, alpha)
 
 
-def compose(seed, color, accent, w=W, h=H):
+def compose(seed, color, accent, w=W, h=H, paper=False):
     """A lineage graph. Source streams run in from the left to raw tables,
     which feed refined tables and, at the right, the published ones. One path
     from a source to a published table is traced in the topic colour: the
     audit trail. The graph stays on the right, clear of the share image's
     text column and inside the card thumbnail's crop."""
     rnd = make_rng(seed)
-    canvas = Canvas(w, h, BACKGROUND)
+    canvas = Canvas(w, h, PAPER if paper else BACKGROUND)
+    ink = PAPER_INK if paper else INK
+    # Quiet strokes: edges, source streams, tables
+    q_edge, q_stream, q_table = (0.55, 0.45, 0.9) if paper else (0.18, 0.15, 0.45)
+    # and drawn a little thicker, so they survive the thumbnail's scale-down
+    lw = 1.5 if paper else 1.0
+    if paper:
+        # On paper, deepen the path colour a little (to the site's
+        # light-theme red) and the light accent by about half
+        def toward_ink(value, t):
+            return "#" + "".join(f"{round(lerp(c, k, t)):02x}" for c, k in zip(hex_rgb(value), hex_rgb(PAPER_INK)))
+        color, accent = toward_ink(color, 0.25), toward_ink(accent, 0.45)
     node = 14
 
     # Four layers of tables, narrowing toward the published layer.
@@ -335,8 +351,8 @@ def compose(seed, color, accent, w=W, h=H):
         line = bezier((x0 + node * 0.65, y0), (mid, y0), (mid, y1), (x1 - node * 0.65, y1))
         hot = (a, p) in path and (b, n) in path
         m = canvas.mask()
-        m.polyline(line, 2.0 if hot else 1.3)
-        canvas.paint(m, color if hot else INK, 0.8 if hot else 0.18)
+        m.polyline(line, (2.0 if hot else 1.3) * lw)
+        canvas.paint(m, color if hot else ink, 0.8 if hot else q_edge)
         lines.append(line)
         if not hot:
             quiet.append(line)
@@ -348,8 +364,8 @@ def compose(seed, color, accent, w=W, h=H):
         line = spline([(-10, y0), (w * 0.24, y0), (w * 0.44, lerp(y0, y, 0.8)), (x - node * 0.65, y)], 16)
         hot = (0, i) in path
         m = canvas.mask()
-        m.polyline(line, 1.8 if hot else 1.4)
-        canvas.paint(m, color if hot else INK, 0.55 if hot else 0.15)
+        m.polyline(line, (1.8 if hot else 1.4) * lw)
+        canvas.paint(m, color if hot else ink, 0.55 if hot else q_stream)
         lines.append(line)
 
     # A few records in transit between tables, each with a long fading trail;
@@ -366,7 +382,7 @@ def compose(seed, color, accent, w=W, h=H):
     for li, layer in enumerate(layers):
         for ni, (x, y) in enumerate(layer):
             hot = (li, ni) in path
-            table(canvas, x, y, node, color if hot else INK, 0.95 if hot else 0.45, hot)
+            table(canvas, x, y, node, color if hot else ink, 0.95 if hot else q_table, hot)
 
     return canvas
 
@@ -515,10 +531,16 @@ def posts():
         yield path, str(matter.get("slug") or name), matter
 
 
+def paper_out(out):
+    """Where the paper version of `out` goes: name.png -> name.paper.png"""
+    return out.with_name(out.stem + ".paper.png")
+
+
 def render(spec, out):
     started = time.time()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(compose(spec["seed"], spec["color"], spec["accent"]).png())
+    paper_out(out).write_bytes(compose(spec["seed"], spec["color"], spec["accent"], paper=True).png())
     return time.time() - started
 
 
@@ -550,7 +572,7 @@ def main():
         seen.add(key)
         spec = spec_for(key, matter, where)
         png = OUT / f"{key}.png"
-        if not args.force and entries.get(key) == spec and png.exists():
+        if not args.force and entries.get(key) == spec and png.exists() and paper_out(png).exists():
             continue
         print(f"drawing {png.relative_to(ROOT).as_posix()}  ({spec['topic']}) ...", end=" ", flush=True)
         print(f"{render(spec, png):.1f}s")
@@ -559,6 +581,7 @@ def main():
 
     for key in sorted(set(entries) - seen):
         (OUT / f"{key}.png").unlink(missing_ok=True)
+        paper_out(OUT / f"{key}.png").unlink(missing_ok=True)
         del entries[key]
         print(f"removed art for {key} (no post needs it any more)")
         changed = True

@@ -1,10 +1,15 @@
 {{- /* Homepage: hero, the writing (each post with the auditor questions it
   answers), contact. Post rows reuse PaperMod's list classes so its styles
-  and drafts hint still apply. */ -}}
+  and drafts hint still apply. Each row's links are its art, its title and
+  its questions; there is no whole-row link, so the title comes first in
+  tab order and empty space is not a target. */ -}}
 {{- define "main" }}
 
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- /* While there are only a few posts they read as a path, each building on
+  the one before, so list them oldest first; /posts/ stays newest first. */}}
+{{- if le (len $pages) 3 }}{{ $pages = $pages.ByDate }}{{ end }}
 {{- $paginator := .Paginate $pages }}
 
 {{- if eq $paginator.PageNumber 1 }}
@@ -26,7 +31,7 @@
     {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
     {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
     <header class="entry-header">
-      <h3 class="entry-hint-parent">{{ .Title }}</h3>
+      <h3 class="entry-hint-parent"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     </header>
     <div class="entry-content">
       <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
@@ -38,11 +43,10 @@
     {{- with .Params.questions }}
     <ul class="post-questions" aria-label="Questions this post answers">
       {{- range . }}
-      <li><a href="{{ $post.RelPermalink }}{{ with .anchor }}#{{ . }}{{ end }}">{{ .q }}</a></li>
+      <li><a href="{{ $post.RelPermalink }}{{ with .anchor }}#{{ . }}{{ end }}"><span>{{ .q }}</span></a></li>
       {{- end }}
     </ul>
     {{- end }}
-    <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .Permalink }}"></a>
   </article>
   {{- end }}
 </section>

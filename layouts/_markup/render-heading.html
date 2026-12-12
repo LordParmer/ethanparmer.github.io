@@ -1,0 +1,9 @@
+{{- /* Headings as Hugo writes them, plus: when a post's front matter lists an
+  auditor question that links to this heading (questions: q, anchor), the
+  question appears under it, so a reader arriving from the home page sees
+  what they clicked. Kept on one line: PaperMod's anchored_headings.html
+  finds headings with a single-line pattern. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>{{ .Text }}</h{{ .Level }}>
+{{- range .Page.Params.questions }}{{ if eq .anchor $.Anchor }}
+<p class="heading-question"><span class="sr-only">The auditor's question: </span>{{ .q }}</p>
+{{- end }}{{ end }}
