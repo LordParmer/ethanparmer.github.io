@@ -1,0 +1,4 @@
+# Impeccable ships shell scripts; keep Unix line endings on every checkout.
+.claude/skills/** text eol=lf
+.claude/agents/** text eol=lf
+*.cmd text eol=crlf

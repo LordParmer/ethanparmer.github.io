@@ -1,4 +1,9 @@
 public/
 resources/_gen/
 .hugo_build.lock
-.claude/
+# Claude Code: worktrees and machine-local files stay out; the shared
+# Impeccable skill, agents and .claude/settings.json are committed.
+.claude/worktrees/
+.claude/settings.local.json
+.claude/launch.json
+.impeccable/config.local.json
