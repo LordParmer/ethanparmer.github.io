@@ -1,0 +1,11 @@
+{{- /* The published posts, oldest first (the reading order the home page
+  uses), each with its description: {{< writing >}} */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+<ul class="writing-list">
+  {{- range $pages.ByDate }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Description }}<span>{{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ul>

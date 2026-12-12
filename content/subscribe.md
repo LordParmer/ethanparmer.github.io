@@ -5,6 +5,7 @@ ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
 hiddenInRss: true
+hideMeta: true
 ---
 
 Every new post is published to the site's RSS feed. Paste this address into a feed reader, such as Feedly, Inoreader or NetNewsWire, and new posts show up there when they're published:

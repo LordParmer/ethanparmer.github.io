@@ -90,6 +90,10 @@
 
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
+    // The theme marks the current page with a class only; say it to screen readers too
+    document.querySelectorAll("#menu .active").forEach((el) => (el.closest("a") || el).setAttribute("aria-current", "page"));
+</script>
+<script>
     (() => {
         const toggle = document.getElementById("theme-toggle");
         const html = document.querySelector("html");
