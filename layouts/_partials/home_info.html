@@ -71,11 +71,10 @@
 </section>
 
 <section class="focus" aria-labelledby="focus-title">
-  <h2 id="focus-title" class="section-label"><span>01</span> What I work on</h2>
+  <h2 id="focus-title" class="section-label"><span aria-hidden="true">01</span> What I work on</h2>
   <div class="focus-grid">
-    {{- range $i, $f := .focus }}
+    {{- range $f := .focus }}
     <article class="focus-card">
-      <span class="focus-index">{{ printf "%02d" (add $i 1) }}</span>
       <h3>{{ $f.title }}</h3>
       <p>{{ $f.text }}</p>
     </article>
@@ -83,8 +82,8 @@
   </div>
 </section>
 
-<h2 class="section-label latest-label">
-  <span>02</span> Latest writing
-  <a href="{{ "posts/" | relURL }}">All posts &rarr;</a>
-</h2>
+<div class="section-label latest-label">
+  <h2><span aria-hidden="true">02</span> Latest writing</h2>
+  <a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">&rarr;</span></a>
+</div>
 {{- end }}

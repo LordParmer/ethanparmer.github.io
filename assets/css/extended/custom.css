@@ -25,10 +25,12 @@
     --code-bg: #e9e4d8;
     --code-block-bg: #17181c;
     --border: #e0dacd;
-    --accent: #e0301e;
-    --accent-2: #0e8aa2;
+    --accent: #c42417;
+    --accent-2: #0a6f82;
     --accent-3: #b8860b;
-    --accent-soft: rgba(224, 48, 30, 0.09);
+    --accent-soft: rgba(196, 36, 23, 0.09);
+    /* Outline of secondary buttons: 3:1 against the page */
+    --control-border: #85827c;
     /* Red behind white text (buttons, chip): 5.2:1 with #fff in both themes */
     --accent-fill: #d1291a;
     --grain-opacity: 0.06;
@@ -49,6 +51,7 @@
     --accent-2: #4fd6ec;
     --accent-3: #f2c14e;
     --accent-soft: rgba(255, 59, 43, 0.12);
+    --control-border: #64666c;
     --grain-opacity: 0.07;
 }
 
@@ -70,6 +73,12 @@ body::after {
     pointer-events: none;
     opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Keyboard focus: one visible ring everywhere, in data cyan */
+:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
 }
 
 code, pre, kbd {
@@ -162,8 +171,25 @@ code, pre, kbd {
     border-bottom: 1px solid var(--border);
 }
 
-.section-label > span {
+.section-label > span,
+.section-label h2 > span {
     color: var(--accent);
+}
+
+.section-label h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+
+.section-label a,
+.latest-note a {
+    display: inline-block;
+    padding-block: 5px;
 }
 
 .section-label a {
@@ -185,7 +211,7 @@ code, pre, kbd {
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--primary);
-    border: 1px solid var(--tertiary);
+    border: 1px solid var(--control-border);
     border-radius: 2px;
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
@@ -538,7 +564,6 @@ code, pre, kbd {
 .focus-card {
     position: relative;
     padding: 28px 24px 32px 0;
-    transition: background 0.2s ease;
 }
 
 .focus-card + .focus-card {
@@ -546,14 +571,8 @@ code, pre, kbd {
     border-inline-start: 1px solid var(--border);
 }
 
-.focus-index {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent-2);
-}
-
 .focus-card h3 {
-    margin: 18px 0 10px;
+    margin: 0 0 10px;
     font-family: var(--font-serif);
     font-weight: 400;
     font-size: 28px;
@@ -565,25 +584,7 @@ code, pre, kbd {
     font-size: 15px;
     line-height: 1.6;
     color: var(--secondary);
-}
-
-.focus-card::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--accent);
-    transition: width 0.3s ease;
-}
-
-.focus-card + .focus-card::before {
-    left: 24px;
-}
-
-.focus-card:hover::before {
-    width: 48px;
+    text-wrap: pretty;
 }
 
 /* ---------- Contact ---------- */
@@ -640,7 +641,7 @@ code, pre, kbd {
     transform: none;
 }
 
-.entry-header h2 {
+.entry-header :is(h2, h3) {
     font-family: var(--font-serif);
     font-weight: 400;
     font-size: 30px;
@@ -649,7 +650,7 @@ code, pre, kbd {
     transition: color 0.15s ease;
 }
 
-.post-entry:hover .entry-header h2 {
+.post-entry:is(:hover, :focus-within) .entry-header :is(h2, h3) {
     color: var(--accent);
 }
 
@@ -690,7 +691,8 @@ code, pre, kbd {
 
 .main:has(.hero) .post-entry .entry-content {
     grid-column: 2;
-    max-width: 640px;
+    max-width: 62ch;
+    text-wrap: pretty;
 }
 
 .main:has(.hero) .post-entry .entry-footer {
@@ -1075,10 +1077,6 @@ code, pre, kbd {
         border-inline-start: 0;
     }
 
-    .focus-card:nth-child(3)::before {
-        left: 0;
-    }
-
     .main:has(.hero) .post-entry {
         grid-template-columns: 48px minmax(0, 1fr);
     }
@@ -1117,15 +1115,11 @@ code, pre, kbd {
         font-size: 14px;
     }
 
-    .focus-card + .focus-card::before {
-        left: 0;
-    }
-
     .section-label {
         margin-top: 64px;
     }
 
-    .entry-header h2 {
+    .entry-header :is(h2, h3) {
         font-size: 26px;
     }
 
@@ -1150,8 +1144,41 @@ code, pre, kbd {
         navigation: none;
     }
 
-    .btn,
-    .focus-card::before {
+    .btn {
         transition: none;
+    }
+}
+
+/* ---------- Polish ---------- */
+
+.hero-lead p {
+    text-wrap: pretty;
+}
+
+@media (max-width: 560px) {
+    /* Phones: post rows drop the number column so the art, title and
+       summary share one left edge */
+    .main:has(.hero) .post-entry,
+    .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main:has(.hero) .post-entry::before {
+        display: none;
+    }
+
+    .main:has(.hero) .post-entry > *,
+    .main:has(.hero) .post-entry:has(> :is(.post-art-card, .entry-cover)) > *,
+    .main:has(.hero) .post-entry .entry-footer {
+        grid-column: 1;
+    }
+
+    .latest-note {
+        padding-left: 0;
+    }
+
+    /* Room for the back-to-top button below the last buttons */
+    .contact-body {
+        padding-bottom: 72px;
     }
 }

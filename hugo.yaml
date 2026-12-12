@@ -32,6 +32,7 @@ params:
   # mail button; it is left out until you choose one to publish.
   contact:
     email: ""
+    github: https://github.com/LordParmer
     linkedin: https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/
 
   ShowReadingTime: true
