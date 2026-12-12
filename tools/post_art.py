@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Draws the artwork for each post: one 1200x630 PNG per post in
-assets/images/art/, in the visual language of the homepage hero
-(assets/js/hero-art.js): flowing data streams that meet at a soft point of
-light. No paint splatter or drips: next to the portrait they read as blood.
+assets/images/art/: a lineage graph. Source streams feed layers of tables,
+and one path from a source to a published table, the audit trail, is traced
+in the topic colour. No paint splatter, drips, glows, dots or rings: next to
+the portrait they read as blood or a gun sight.
 
 Hugo turns each PNG into the post's list thumbnail, its header image and its
 share image (layouts/_partials/art/). The PNGs are committed, so a Hugo build
@@ -10,13 +11,13 @@ needs nothing but Hugo; the deploy workflow also runs this script first, so a
 post pushed without its art still gets it.
 
 A post's picture is seeded by its slug (front matter `slug`, else the file or
-bundle name), so editing the title never changes it. The light colour comes
+bundle name), so editing the title never changes it. The path colour comes
 from the post's tags (see TOPICS). Front matter can override both:
 
     art:
       seed: "any text"     # a different composition
-      color: "#4fd6ec"     # colour of the point of light
-      accent: "#f2c14e"    # colour of the highlighted streams
+      color: "#4fd6ec"     # colour of the traced path
+      accent: "#f2c14e"    # colour of the records in transit
 
 Posts with `cover.image` keep their own image and get no art.
 
@@ -44,14 +45,14 @@ OUT = ROOT / "assets" / "images" / "art"
 MANIFEST = OUT / "manifest.json"
 
 # Bump after changing the drawing code to redraw every post.
-VERSION = 2
+VERSION = 3
 
 W, H = 1200, 630
 BACKGROUND = "#0b0c0f"
 INK = "#eceae4"
 RED, CYAN, GOLD = "#ff3b2b", "#4fd6ec", "#f2c14e"
 
-# Light colour and highlighted-stream colour per topic. The first topic that
+# Path colour and in-transit colour per topic. The first topic that
 # shares a tag with the post wins; posts with none of these tags get DEFAULT.
 # `label` is the line above the title on the share image.
 TOPICS = [
@@ -66,7 +67,6 @@ TOPICS = [
 ]
 DEFAULT = {"name": "default", "label": "Databricks", "color": RED, "accent": CYAN}
 
-TAU = math.tau
 M32 = 0xFFFFFFFF
 
 
@@ -258,109 +258,115 @@ def spline(pts, steps=24):
 
 # ------------------------------------------------------------------- drawing
 
-def glow(canvas, x, y, r, color):
-    """A soft point of light where the streams meet: a wide, faint halo in
-    the topic colour around a small warm-white core. Diffuse on purpose, so it
-    reads as light rather than a hard dot."""
-    w, h = canvas.w, canvas.h
-    halo = canvas.mask()
-    reach = r * 3.2
-    for py in range(max(0, int(y - reach)), min(h, int(y + reach) + 1)):
-        dy = (py + 0.5 - y) / r
-        row = py * w
-        for px in range(max(0, int(x - reach)), min(w, int(x + reach) + 1)):
-            dx = (px + 0.5 - x) / r
-            d2 = dx * dx + dy * dy
-            if d2 < 10.24:
-                halo.union(row + px, 0.42 * math.exp(-d2 * 0.55))
-    canvas.paint(halo, color)
-    core = canvas.mask()
-    core.disc(x, y, r * 0.16, 1.0, soft=r * 0.22)
-    canvas.paint(core, INK, 0.85)
+def bezier(p0, p1, p2, p3, steps=40):
+    """A cubic Bezier as a polyline: a clean S-curve with no overshoot."""
+    pts = []
+    for k in range(steps + 1):
+        t = k / steps
+        u = 1 - t
+        a, b, c, d = u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t
+        pts.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+                    a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+    return pts
 
 
-def streams_for(mode, rnd, w, h, hit):
-    """Control points for each data stream. Every stream runs left to right
-    and stays calm under the text side of the share image; the shape happens
-    on the right, around the point of light."""
-    n = 7 + int(rnd() * 5)
-    hx, hy, hr = hit
-    out = []
-    if mode == "funnel":
-        # Spread out, squeezed through one waist, spread out again.
-        wx, wy = w * (0.6 + rnd() * 0.16), h * (0.4 + rnd() * 0.22)
-        waist = h * (0.02 + rnd() * 0.04)
-        cross = rnd() < 0.5
-        for i in range(n):
-            f = i / (n - 1) - 0.5
-            y0 = h * (0.5 + f * 0.82) + gauss(rnd) * h * 0.04
-            y1 = h * (0.5 + (-f if cross else f) * 0.9) + gauss(rnd) * h * 0.05
-            out.append([(-10, y0), (w * 0.3, lerp(y0, wy, 0.25) + gauss(rnd) * h * 0.03),
-                        (wx, wy + f * waist * 2), (w * 0.9, lerp(wy, y1, 0.7)), (w + 10, y1)])
-    elif mode == "gather":
-        # Streams run into the light and leave it as a tighter bundle.
-        spread = h * (0.12 + rnd() * 0.2)
-        for i in range(n):
-            f = i / (n - 1) - 0.5
-            y0 = h * (0.5 + f * 0.85) + gauss(rnd) * h * 0.04
-            out.append([(-10, y0), (w * 0.32, lerp(y0, hy, 0.3) + gauss(rnd) * h * 0.03),
-                        (hx - hr * 1.6, hy + f * hr * 0.9), (hx + hr * 0.9, hy + f * hr * 0.5),
-                        (w + 10, clamp(hy + f * spread * 2, h * 0.05, h * 0.95))])
-    elif mode == "fan":
-        # One tight bundle that opens out across the right side.
-        sy = h * (0.35 + rnd() * 0.3)
-        opens = w * (0.42 + rnd() * 0.16)
-        for i in range(n):
-            f = i / (n - 1) - 0.5
-            y1 = h * (0.5 + f * 0.96) + gauss(rnd) * h * 0.03
-            out.append([(-10, sy + f * h * 0.03), (opens, sy + f * h * 0.06 + gauss(rnd) * h * 0.01),
-                        (lerp(opens, w, 0.55), lerp(sy, y1, 0.62)), (w + 10, y1)])
-    else:  # "braid"
-        # Waves that start nearly flat and cross more and more to the right.
-        cycles = 1.2 + rnd() * 1.4
-        amp = h * (0.08 + rnd() * 0.08)
-        for i in range(n):
-            f = i / (n - 1) - 0.5
-            base = h * (0.5 + f * 0.6)
-            phase = rnd() * TAU
-            out.append([(x, base + math.sin(phase + x / w * cycles * TAU) * amp * (0.15 + 0.85 * max(0, x / w) ** 1.5))
-                        for x in (w * j / 10 - 10 for j in range(12))])
-    return out
+def table(canvas, x, y, s, color, alpha, filled):
+    """A table in the graph: a small square, hollow unless it is on the
+    traced path. Squares, not dots or rings, so nothing reads as a target."""
+    m = canvas.mask()
+    if filled:
+        m.square(x - s / 2, y - s / 2, s, 1.0)
+    else:
+        h = s / 2
+        corners = [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)]
+        for i in range(4):
+            (ax, ay), (bx, by) = corners[i], corners[(i + 1) % 4]
+            m.segment(ax, ay, bx, by, 1.4, 1.0)
+    canvas.paint(m, color, alpha)
 
 
 def compose(seed, color, accent, w=W, h=H):
+    """A lineage graph. Source streams run in from the left to raw tables,
+    which feed refined tables and, at the right, the published ones. One path
+    from a source to a published table is traced in the topic colour: the
+    audit trail. The graph stays on the right, clear of the share image's
+    text column and inside the card thumbnail's crop."""
     rnd = make_rng(seed)
     canvas = Canvas(w, h, BACKGROUND)
+    node = 14
 
-    # The point of light sits on the right, clear of the share image's text column.
-    r = h * (0.1 + rnd() * 0.04)
-    hx, hy = w * (0.68 + rnd() * 0.18), h * (0.22 + rnd() * 0.22)
-    mode = ("funnel", "gather", "fan", "braid")[int(rnd() * 4)]
-    every = 3 + int(rnd() * 2)
+    # Four layers of tables, narrowing toward the published layer.
+    xs = [0.57, 0.69, 0.81, 0.93]  # first layer clears the 660px title column
+    counts = [4 + int(rnd() * 3)]
+    for _ in range(3):
+        counts.append(max(1, min(counts[-1], counts[-1] - int(rnd() * 2.4))))
+    layers = []
+    for x, k in zip(xs, counts):
+        ys = sorted(h * (0.14 + 0.7 * (j + 0.5 + (rnd() - 0.5) * 0.55) / k) for j in range(k))
+        layers.append([(w * (x + (rnd() - 0.5) * 0.02), y) for y in ys])
 
-    streams = []
-    for i, pts in enumerate(streams_for(mode, rnd, w, h, (hx, hy, r))):
-        line = spline(pts)
-        hot = i % every == 1
+    # Each table reads from one to three tables in the layer before it,
+    # always including the one at about the same height.
+    edges = []
+    for li in range(1, len(layers)):
+        prev = len(layers[li - 1])
+        for ni in range(len(layers[li])):
+            near = min(prev - 1, round(ni * (prev - 1) / max(1, len(layers[li]) - 1)))
+            parents = {near} | {int(rnd() * prev) for _ in range(int(rnd() * 3))}
+            edges += [(li - 1, p, li, ni) for p in sorted(parents)]
+
+    # The traced path: from the published table with the most inputs, so the
+    # trail runs through the busiest part of the graph, back to a source.
+    last = len(layers) - 1
+    fan_in = [sum(1 for a, p, b, n in edges if b == last and n == ni) for ni in range(len(layers[last]))]
+    busiest = [ni for ni, f in enumerate(fan_in) if f == max(fan_in)]
+    end = busiest[int(rnd() * len(busiest))]
+    path = {(len(layers) - 1, end)}
+    cur = end
+    for li in range(len(layers) - 1, 0, -1):
+        parents = [p for a, p, b, n in edges if b == li and n == cur]
+        cur = parents[int(rnd() * len(parents))]
+        path.add((li - 1, cur))
+
+    lines, quiet = [], []
+    for a, p, b, n in edges:
+        (x0, y0), (x1, y1) = layers[a][p], layers[b][n]
+        mid = (x0 + x1) / 2
+        line = bezier((x0 + node * 0.65, y0), (mid, y0), (mid, y1), (x1 - node * 0.65, y1))
+        hot = (a, p) in path and (b, n) in path
         m = canvas.mask()
-        m.polyline(line, 2.2 if hot else 1.5)
-        canvas.paint(m, accent if hot else INK, 0.6 if hot else 0.17)
-        streams.append(line)
+        m.polyline(line, 2.0 if hot else 1.3)
+        canvas.paint(m, color if hot else INK, 0.8 if hot else 0.18)
+        lines.append(line)
+        if not hot:
+            quiet.append(line)
 
-    glow(canvas, hx, hy, r, color)
+    # Source streams arrive calmly from the left edge.
+    k = len(layers[0])
+    for i, (x, y) in enumerate(layers[0]):
+        y0 = h * (0.5 + (i / max(1, k - 1) - 0.5) * 0.9) + gauss(rnd) * h * 0.03
+        line = spline([(-10, y0), (w * 0.24, y0), (w * 0.44, lerp(y0, y, 0.8)), (x - node * 0.65, y)], 16)
+        hot = (0, i) in path
+        m = canvas.mask()
+        m.polyline(line, 1.8 if hot else 1.4)
+        canvas.paint(m, color if hot else INK, 0.55 if hot else 0.15)
+        lines.append(line)
 
-    # Packets moving along the streams, each with a fading trail behind it.
-    for _ in range(18 + int(rnd() * 16)):
-        line = streams[int(rnd() * len(streams))]
-        j = 8 + int(rnd() * (len(line) - 9))
-        red = rnd() < 0.15
-        tail = line[max(0, j - 7):j + 1]
+    # A few records in transit between tables, each with a long fading trail;
+    # off the traced path, where the accent would read as a gap.
+    graph = quiet or lines[:len(edges)]
+    for _ in range(3 + int(rnd() * 3)):
+        line = graph[int(rnd() * len(graph))]
+        j = 18 + int(rnd() * (len(line) - 22))
+        tail = line[j - 16:j + 1]
         trail = canvas.mask()
-        trail.polyline(tail, 1.6, alphas=[0.5 * (k + 1) / len(tail) for k in range(len(tail))])
-        canvas.paint(trail, color if red else accent, 0.8)
-        dot = canvas.mask()
-        dot.disc(line[j][0], line[j][1], 3.4 if red else 2.6, 1.0)
-        canvas.paint(dot, color if red else accent, 0.9)
+        trail.polyline(tail, 2.0, alphas=[0.9 * ((q + 1) / len(tail)) ** 1.5 for q in range(len(tail))])
+        canvas.paint(trail, accent, 0.85)
+
+    for li, layer in enumerate(layers):
+        for ni, (x, y) in enumerate(layer):
+            hot = (li, ni) in path
+            table(canvas, x, y, node, color if hot else INK, 0.95 if hot else 0.45, hot)
 
     return canvas
 
@@ -491,8 +497,8 @@ def spec_for(key, matter, where):
     if accent:
         accent = check_color(accent, where)
     else:
-        # Default accent, unless the light colour was overridden to something
-        # close to it; then the site colour furthest from the light.
+        # Default accent, unless the path colour was overridden to something
+        # close to it; then the site colour furthest from it.
         accent = topic["accent"]
         if sum((a - b) ** 2 for a, b in zip(hex_rgb(color), hex_rgb(accent))) < 90 ** 2:
             accent = max((RED, CYAN, GOLD), key=lambda c: sum((a - b) ** 2 for a, b in zip(hex_rgb(color), hex_rgb(c))))

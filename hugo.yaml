@@ -54,7 +54,7 @@ params:
   hero:
     role: Lead Data Engineer
     kicker: Databricks · GxP · Life Sciences · Finance
-    title: Engineering *trusted* data for regulated industries.
+    title: Databricks lakehouses for GxP and finance, *built* to answer auditors.
     lead: >
       I build **Databricks lakehouses** for healthcare, life sciences and
       finance, where every pipeline has to be correct, traceable and
@@ -67,16 +67,22 @@ params:
         value: Databricks Lakehouse
       - label: Domains
         value: GxP · HCLS · Finance
-      - label: Standard
-        value: Validated by design
-      # An entry can list `items` instead of a `value`; each item links to
-      # its url when one is set (e.g. a Credly or Accredible badge).
-      - label: Databricks certified
+      - label: Method
         items:
-          - name: Data Engineer Associate
-            url: https://credentials.databricks.com/7e143d93-24df-4276-bd68-521dfd63f1c9
-          - name: Data Engineer Professional
-            url: https://credentials.databricks.com/b8526e24-0e87-48e7-bc34-ff44e60a5bce
+          - name: ALCOA+ mapped, tested in a workspace
+            url: /posts/gxp-ready-pipelines-on-databricks/
+      # An entry can list `items` instead of a `value`; each item links to
+      # its url when one is set. Site paths (starting with /) open in the
+      # same tab and get an arrow; full URLs open in a new tab.
+    # Credentials shown under the hero text, strongest first. Each url should
+    # open the issuer's verification page.
+    proof:
+      label: Databricks certified
+      items:
+        - name: Data Engineer Professional
+          url: https://credentials.databricks.com/b8526e24-0e87-48e7-bc34-ff44e60a5bce
+        - name: Data Engineer Associate
+          url: https://credentials.databricks.com/7e143d93-24df-4276-bd68-521dfd63f1c9
     focus:
       - title: Lakehouse engineering
         text: Medallion architectures, Delta Lake, Unity Catalog and Lakeflow pipelines that scale without surprises.
@@ -104,10 +110,8 @@ menu:
       name: Posts
       url: /posts/
       weight: 10
-    - identifier: projects
-      name: Projects
-      url: /projects/
-      weight: 20
+    # Projects (/projects/) is left out of the menu until it lists more
+    # than this site; add it back here with weight 20.
     - identifier: about
       name: About
       url: /about/

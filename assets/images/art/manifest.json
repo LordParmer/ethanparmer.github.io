@@ -6,7 +6,7 @@
       "accent": "#4fd6ec",
       "topic": "gxp",
       "label": "GxP · Databricks",
-      "version": 2
+      "version": 3
     },
     "your-evidence-expires": {
       "seed": "your-evidence-expires",
@@ -14,7 +14,7 @@
       "accent": "#4fd6ec",
       "topic": "gxp",
       "label": "GxP · Databricks",
-      "version": 2
+      "version": 3
     }
   }
 }
