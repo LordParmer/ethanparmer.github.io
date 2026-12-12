@@ -19,11 +19,12 @@
     </div>
     {{- end }}
     <div class="hero-actions">
-      {{- /* The newest post: the list of posts is already further down this page */}}
-      {{- with index (where site.RegularPages "Section" "posts") 0 }}
-      <a class="btn btn-primary" href="{{ .RelPermalink }}">Read the latest post <span aria-hidden="true">&rarr;</span></a>
-      {{- else }}
-      <a class="btn btn-primary" href="{{ "posts/" | relURL }}">Read the writing <span aria-hidden="true">&rarr;</span></a>
+      {{- /* The flagship post, named, rather than whatever is newest */}}
+      {{- with .start }}
+      {{- $label := .label | default "Start reading" }}
+      {{- with site.GetPage .post }}
+      <a class="btn btn-primary" href="{{ .RelPermalink }}">{{ $label }} <span aria-hidden="true">&rarr;</span></a>
+      {{- end }}
       {{- end }}
       <a class="btn" href="{{ "about/" | relURL }}">About me</a>
     </div>

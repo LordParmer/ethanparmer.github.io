@@ -4,6 +4,15 @@ date: 2026-10-15
 draft: false
 tags: [databricks, gxp, data-integrity, delta-lake, unity-catalog]
 description: "Delta history is not an audit trail. How ALCOA+ maps onto Databricks, what to configure, and where the platform stops."
+# Auditor questions this post answers, shown under it on the home page.
+# Each anchor is the id of the heading that answers it.
+questions:
+  - q: Is Delta table history your audit trail?
+    anchor: start-with-the-system-of-record
+  - q: Show me this record as it was when QA released the lot.
+    anchor: 2-build-history-you-can-query
+  - q: Why was this material consumption recorded twice?
+    anchor: 3-make-retries-boring
 ---
 
 An auditor picks a lot your site released fourteen months ago and asks a simple question: *show me the batch record data exactly as it was when QA released this lot, and every change made to it since.*

@@ -1,5 +1,6 @@
-{{- /* Homepage: hero, latest writing, auditor questions, contact. Post rows reuse
-  PaperMod's list markup so its styles and drafts hint still apply. */ -}}
+{{- /* Homepage: hero, the writing (each post with the auditor questions it
+  answers), contact. Post rows reuse PaperMod's list classes so its styles
+  and drafts hint still apply. */ -}}
 {{- define "main" }}
 
 {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
@@ -8,40 +9,43 @@
 
 {{- if eq $paginator.PageNumber 1 }}
 {{- partial "home_info.html" . }}
-<div class="section-label latest-label">
-  <h2>Latest writing</h2>
-  {{- /* Only worth a link once the list here is shorter than the archive */}}
-  {{- if gt (len $pages) 3 }}
-  <a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">&rarr;</span></a>
-  {{- end }}
-</div>
 {{- end }}
 
-{{- range $paginator.Pages }}
-<article class="post-entry">
-  {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
-  {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
-  <header class="entry-header">
-    <h3 class="entry-hint-parent">{{ .Title }}</h3>
-  </header>
-  {{- if ne (.Param "hideSummary") true }}
-  <div class="entry-content">
-    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+<section class="writing" aria-labelledby="writing-title">
+  <div class="section-label latest-label">
+    <h2 id="writing-title">Auditor questions, answered</h2>
+    {{- /* Only worth a link once the list here is shorter than the archive */}}
+    {{- if gt (len $pages) 3 }}
+    <a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">&rarr;</span></a>
+    {{- end }}
   </div>
-  {{- end }}
-  <footer class="entry-footer">
-    {{- partial "post_meta.html" . -}}
-  </footer>
-  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
-</article>
-{{- end }}
 
-{{- if lt (len $pages) 3 }}
-<p class="latest-note">
-  More writing on Databricks in regulated industries is on the way.
-  <a href="{{ "subscribe/" | relURL }}">Follow via RSS</a>.
-</p>
-{{- end }}
+  {{- range $paginator.Pages }}
+  {{- $post := . }}
+  <article class="post-entry">
+    {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+    {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+    <header class="entry-header">
+      <h3 class="entry-hint-parent">{{ .Title }}</h3>
+    </header>
+    <div class="entry-content">
+      <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
+    </div>
+    <footer class="entry-footer">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span aria-hidden="true">&middot;</span> {{ .ReadingTime }} min read
+    </footer>
+    {{- with .Params.questions }}
+    <ul class="post-questions" aria-label="Questions this post answers">
+      {{- range . }}
+      <li><a href="{{ $post.RelPermalink }}{{ with .anchor }}#{{ . }}{{ end }}">{{ .q }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</section>
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
@@ -50,26 +54,6 @@
     {{- with $paginator.Next }}<a class="next" href="{{ .URL | absURL }}">{{ i18n "next_page" }}&nbsp;&raquo;</a>{{ end }}
   </nav>
 </footer>
-{{- end }}
-
-{{- with site.Params.hero.questions }}
-<section class="questions" aria-labelledby="questions-title">
-  <h2 id="questions-title" class="section-label">Questions an auditor will ask</h2>
-  <ul class="question-list">
-    {{- range . }}
-    {{- $q := .q }}
-    {{- $anchor := .anchor }}
-    {{- with site.GetPage .post }}
-    <li>
-      <a href="{{ .RelPermalink }}{{ with $anchor }}#{{ . }}{{ end }}">
-        <span class="question-text">{{ $q }}</span>
-        <span class="question-source">Answered in <cite>{{ .Title }}</cite> <span aria-hidden="true">&rarr;</span></span>
-      </a>
-    </li>
-    {{- end }}
-    {{- end }}
-  </ul>
-</section>
 {{- end }}
 
 {{- partial "contact.html" . }}
