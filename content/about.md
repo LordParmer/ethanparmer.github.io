@@ -15,7 +15,7 @@ Most of my work lives in the lakehouse: medallion architectures, Delta Lake, Uni
 
 ## What drives me
 
-I hunger for a challenge and I'm always learning. If there's a messy migration, a compliance puzzle or a pipeline nobody wants to touch, that's usually where you'll find me. This site is where I write up what I learn along the way.
+If there's a messy migration, a compliance puzzle or a pipeline nobody wants to touch, that's usually where you'll find me. This site is where I write up what I learn along the way.
 
 ## Say hello
 

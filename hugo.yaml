@@ -64,7 +64,7 @@ params:
     image: images/portrait.jpg
     # Primary button: the post to start with, named in the label.
     start:
-      label: Start with the ALCOA+ map
+      label: Start with the GxP pipeline map
       post: /posts/gxp-ready-pipelines-on-databricks
     # Credentials shown under the hero text, strongest first. Each url should
     # open the issuer's verification page.
@@ -99,6 +99,10 @@ menu:
       name: About
       url: /about/
       weight: 30
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 35
     - identifier: rss
       name: Subscribe
       url: /subscribe/

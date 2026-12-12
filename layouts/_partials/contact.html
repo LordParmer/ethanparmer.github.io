@@ -14,9 +14,6 @@
       {{- with .linkedin }}
       <a class="btn {{ if not site.Params.contact.email }}btn-primary{{ end }}" href="{{ . }}" target="_blank" rel="noopener me">Message on LinkedIn<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
       {{- end }}
-      {{- with .github }}
-      <a class="btn" href="{{ . }}" target="_blank" rel="noopener me">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-      {{- end }}
       <a class="btn" href="{{ "subscribe/" | relURL }}">Subscribe to new posts</a>
     </div>
   </div>

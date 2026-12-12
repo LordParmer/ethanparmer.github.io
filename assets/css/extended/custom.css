@@ -506,22 +506,26 @@ code, pre, kbd {
     display: none;
 }
 
-/* On paper the fade turns grey, so light mode shows the photo as a mounted
-   print: a white mat and a hairline edge, sized to end level with the hero
-   buttons instead of running past the fold as a black slab. */
+/* On paper the fade turns grey, and the photo is lit low against black with
+   a black suit, so it can't be keyed out either. Light mode instead crops in
+   to the face, which is the lit part, so little of the black is left: a
+   small dark plate with a hairline edge, no mat and no shadow. */
 :root[data-theme="light"] .hero-art.has-portrait {
     aspect-ratio: 4 / 5;
     max-height: none;
-    width: min(100%, 496px);
+    width: min(100%, 400px);
     justify-self: end;
     background: #0b0c0f;
     -webkit-mask-image: none;
     mask-image: none;
-    border: 12px solid #fbfaf6;
+    border: 0;
     border-radius: 2px;
-    box-shadow:
-        0 0 0 1px var(--border),
-        0 30px 50px -36px rgba(19, 19, 19, 0.5);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+:root[data-theme="light"] .has-portrait .hero-portrait {
+    transform: scale(1.5);
+    transform-origin: 45% 36%;
 }
 
 .has-portrait .hero-portrait {
@@ -614,16 +618,10 @@ code, pre, kbd {
     color: var(--secondary);
 }
 
-/* Post rows on the homepage: text {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 24px;
-    align-items: baseline;
-}
-
 /* ---------- Post art (tools/post_art.py, layouts/_partials/art/) ---------- */
 
 .post-art {
+    display: block;
     margin: 0;
     overflow: hidden;
     aspect-ratio: 1200 / 630;
@@ -685,13 +683,13 @@ code, pre, kbd {
     margin-top: 6px;
 }
 
-/* At the top of a post. On ink the art's background is the page colour, so
-   the edges fade and the streams run off into the page; on paper it is a print. */
+/* At the top of a post. The art's background is the page colour in both
+   themes, so the edges fade and the streams run off into the page. */
 .post-art-header {
     margin: 8px 0 36px;
 }
 
-:root[data-theme="dark"] .post-art-header {
+.post-art-header {
     -webkit-mask-image:
         linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
         linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
@@ -702,10 +700,6 @@ code, pre, kbd {
     mask-composite: intersect;
 }
 
-:root[data-theme="light"] .post-art-header {
-    border-radius: 3px;
-    box-shadow: 0 28px 60px -32px rgba(19, 19, 19, 0.45);
-}
 
 @media (max-width: 900px) {
     .post-entry:has(> :is(.post-art-card, .entry-cover)) {
@@ -984,10 +978,6 @@ code, pre, kbd {
 }
 
 @media (max-width: 560px) {
-    /* Phones: post rows become one column {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     /* Room for the back-to-top button below the last buttons */
     .contact-body {
         padding-bottom: 72px;
@@ -1025,7 +1015,6 @@ code, pre, kbd {
         width: 100%;
         margin-inline: 0;
         justify-self: stretch;
-        border-width: 8px;
     }
 }
 
@@ -1097,15 +1086,14 @@ code, pre, kbd {
     color: var(--accent);
 }
 
-/* Light theme: the art is drawn on ink; inverting it (and turning the hue
-   back) gives paper-toned art with dark lines and a deep red path */
-:root[data-theme="light"] .post-art-card img {
-    filter: invert(1) hue-rotate(180deg) contrast(1.25);
-    mix-blend-mode: multiply;
+/* Each piece of art comes drawn on ink and on paper (tools/post_art.py);
+   show the one that matches the theme. Light is the default theme. */
+:root[data-theme="dark"] .post-art .art-paper,
+:root:not([data-theme="dark"]) .post-art:has(.art-paper) .art-ink {
+    display: none;
 }
 
-:root[data-theme="light"] .post-art-card,
-:root[data-theme="light"] .post-art-card .post-art {
+:root:not([data-theme="dark"]) .post-art:has(.art-paper) {
     background: var(--theme);
 }
 
@@ -1227,7 +1215,6 @@ code, pre, kbd {
 /* Contact lost its label; keep the section's distance from the writing */
 .contact {
     margin-top: 72px;
-    border-top: 1px solid var(--border);
 }
 
 .writing .entry-content,
@@ -1252,4 +1239,197 @@ code, pre, kbd {
     .header-nav {
         column-gap: 10px;
     }
+}
+
+/* ---------- Fourth critique: the questions are the way in ---------- */
+
+/* The section heading outranks the post titles under it */
+.writing .section-label {
+    padding-bottom: 18px;
+}
+
+.writing .section-label h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.6vw, 44px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+/* Art and title are the row's links; the title only lights up for itself */
+.writing .post-art-card {
+    position: relative;
+    z-index: 1;
+}
+
+.writing .post-entry:is(:hover, :focus-within) .entry-header h3 {
+    color: var(--primary);
+}
+
+.writing .entry-header h3 a {
+    color: inherit;
+    border-radius: 2px;
+}
+
+.writing .entry-header h3 a:is(:hover, :focus-visible),
+.writing .post-entry:has(.post-art-card:hover) .entry-header h3 a {
+    color: var(--accent);
+}
+
+/* Questions look like links without hover, as on phones */
+.post-questions li:last-child {
+    border-bottom: 0;
+}
+
+.post-questions a {
+    padding: 14px 0;
+}
+
+.post-questions a span {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: auto;
+}
+
+.post-questions a:is(:hover, :focus-visible) span {
+    text-decoration-thickness: 2px;
+}
+
+/* In the post: the heading a question lands on keeps a little air above
+   it, repeats the question, and is marked for a moment on arrival */
+.post-content :is(h2, h3) {
+    scroll-margin-top: 32px;
+}
+
+.heading-question {
+    margin: -4px 0 18px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--secondary);
+    text-wrap: balance;
+}
+
+.heading-question::before {
+    content: "\201C";
+}
+
+.heading-question::after {
+    content: "\201D";
+}
+
+.post-content :is(h2, h3):target,
+.post-content :is(h2, h3):target + .heading-question {
+    animation: arrived 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes arrived {
+    from {
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 10px var(--accent-soft);
+    }
+    to {
+        background-color: transparent;
+        box-shadow: 0 0 0 10px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-content :is(h2, h3):target,
+    .post-content :is(h2, h3):target + .heading-question {
+        animation: none;
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 10px var(--accent-soft);
+    }
+}
+
+/* The art zooms when it is the thing being pointed at, not the whole row */
+.writing .post-entry:hover > .post-art-card img {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .writing .post-entry > .post-art-card:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* Phones and tablets: the wide crop already frames the face, so zoom in less */
+@media (max-width: 900px) {
+    :root[data-theme="light"] .has-portrait .hero-portrait {
+        transform: scale(1.2);
+        transform-origin: 45% 30%;
+    }
+}
+
+/* ---------- Fourth critique, second pass ---------- */
+
+/* Phones and tablets: proof and the main button come first; the portrait
+   follows the buttons as a compact head-and-shoulders crop, so the posts
+   arrive sooner too */
+@media (max-width: 900px) {
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        order: 1;
+        aspect-ratio: 16 / 10;
+        max-height: 300px;
+        width: 100%;
+        margin-inline: 0;
+        justify-self: stretch;
+    }
+
+    .has-portrait .hero-portrait {
+        object-position: 50% 22%;
+    }
+
+    .hero {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-title {
+        font-size: clamp(38px, 10.4vw, 46px);
+    }
+
+    .hero-lead {
+        margin: 20px 0 24px;
+        font-size: 17px;
+    }
+
+    .hero-art.has-portrait,
+    :root[data-theme="light"] .hero-art.has-portrait {
+        max-height: 200px;
+    }
+}
+
+/* Desktop: the writing is a reading column, so its rules end with the text
+   instead of running on past it */
+@media (min-width: 901px) {
+    .writing {
+        max-width: 900px;
+    }
+}
+
+/* Phones: the art is a strip, not a poster above each post */
+@media (max-width: 560px) {
+    .writing .post-entry > .post-art-card {
+        aspect-ratio: 3 / 1;
+        margin: 0 0 16px;
+    }
+
+    .writing .post-art-card img {
+        object-position: 100% 50%;
+    }
+}
+
+/* Back-to-top: a visible edge on paper */
+.top-link {
+    border: 1px solid var(--control-border);
+    background: var(--theme);
+    color: var(--primary);
 }

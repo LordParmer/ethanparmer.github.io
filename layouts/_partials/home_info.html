@@ -40,7 +40,7 @@
     {{- $sm := $sharp.Resize "800x webp q88" }}
     <img class="hero-portrait" src="{{ $lg.RelPermalink }}" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
       srcset="{{ $sm.RelPermalink }} {{ $sm.Width }}w, {{ $lg.RelPermalink }} {{ $lg.Width }}w"
-      sizes="(max-width: 900px) 100vw, 580px"
+      sizes="(max-width: 900px) min(100vw, 720px), 580px"
       alt="Portrait of {{ site.Params.author }}" fetchpriority="high">
     {{- end }}
     {{- end }}

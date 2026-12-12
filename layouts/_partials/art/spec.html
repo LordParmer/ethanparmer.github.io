@@ -1,6 +1,7 @@
 {{- /*
   The generated artwork for a post (drawn by tools/post_art.py), as a dict:
-  image (the 1200x630 PNG resource), color, accent, label. Returns false for
+  image (the 1200x630 PNG resource), paper (its light-theme version, or
+  false), color, accent, label. Returns false for
   pages outside the main sections, pages that set cover.image, and posts the
   script has not drawn yet. Call with partialCached "art/spec.html" . .Path.
 */ -}}
@@ -15,7 +16,8 @@
   {{- end }}
   {{- $image := resources.GetMatch (printf "images/art/%s.png" $key) }}
   {{- if and $spec $image }}
-    {{- $art = merge $spec (dict "image" $image) }}
+    {{- $paper := resources.GetMatch (printf "images/art/%s.paper.png" $key) | default false }}
+    {{- $art = merge $spec (dict "image" $image "paper" $paper) }}
   {{- else }}
     {{- warnf "%s has no generated art yet: run python tools/post_art.py" .File.Path }}
   {{- end }}
