@@ -1,4 +1,4 @@
-{{- /* Homepage: hero, focus areas, latest writing, contact. Post rows reuse
+{{- /* Homepage: hero, latest writing, auditor questions, contact. Post rows reuse
   PaperMod's list markup so its styles and drafts hint still apply. */ -}}
 {{- define "main" }}
 
@@ -8,6 +8,13 @@
 
 {{- if eq $paginator.PageNumber 1 }}
 {{- partial "home_info.html" . }}
+<div class="section-label latest-label">
+  <h2>Latest writing</h2>
+  {{- /* Only worth a link once the list here is shorter than the archive */}}
+  {{- if gt (len $pages) 3 }}
+  <a href="{{ "posts/" | relURL }}">All posts <span aria-hidden="true">&rarr;</span></a>
+  {{- end }}
+</div>
 {{- end }}
 
 {{- range $paginator.Pages }}
@@ -43,6 +50,26 @@
     {{- with $paginator.Next }}<a class="next" href="{{ .URL | absURL }}">{{ i18n "next_page" }}&nbsp;&raquo;</a>{{ end }}
   </nav>
 </footer>
+{{- end }}
+
+{{- with site.Params.hero.questions }}
+<section class="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title" class="section-label">Questions an auditor will ask</h2>
+  <ul class="question-list">
+    {{- range . }}
+    {{- $q := .q }}
+    {{- $anchor := .anchor }}
+    {{- with site.GetPage .post }}
+    <li>
+      <a href="{{ .RelPermalink }}{{ with $anchor }}#{{ . }}{{ end }}">
+        <span class="question-text">{{ $q }}</span>
+        <span class="question-source">Answered in <cite>{{ .Title }}</cite> <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
 {{- end }}
 
 {{- partial "contact.html" . }}

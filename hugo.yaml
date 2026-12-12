@@ -53,29 +53,15 @@ params:
 
   # Homepage hero (layouts/_partials/home_info.html).
   hero:
-    role: Lead Data Engineer
-    # Optional line beside the role chip. Left out: the headline and the
-    # Domains entry below already name the platform and industries.
-    # kicker: Databricks · GxP · Life Sciences · Finance
     title: Databricks lakehouses for GxP and finance, *built* to answer auditors.
     lead: >
-      I work with teams in regulated industries, where every pipeline has to
-      be correct, traceable and ready for inspection. Each post here starts
+      I'm a lead data engineer for teams in regulated industries, where every
+      pipeline has to be correct, traceable and ready for inspection. Each post here starts
       from **an auditor's question** and answers it with configuration
       tested in a real workspace.
     # Portrait under assets/, rendered in greyscale and blended into the page.
     # Leave empty to show a generative study (assets/js/hero-art.js) instead.
     image: images/portrait.jpg
-    meta:
-      - label: Platform
-        value: Databricks Lakehouse
-      - label: Method
-        items:
-          - name: ALCOA+ mapped, tested in a workspace
-            url: /posts/gxp-ready-pipelines-on-databricks/
-      # An entry can list `items` instead of a `value`; each item links to
-      # its url when one is set. Site paths (starting with /) open in the
-      # same tab and get an arrow; full URLs open in a new tab.
     # Credentials shown under the hero text, strongest first. Each url should
     # open the issuer's verification page.
     proof:
@@ -85,15 +71,22 @@ params:
           url: https://credentials.databricks.com/b8526e24-0e87-48e7-bc34-ff44e60a5bce
         - name: Data Engineer Associate
           url: https://credentials.databricks.com/7e143d93-24df-4276-bd68-521dfd63f1c9
-    focus:
-      - title: Lakehouse engineering
-        text: Medallion architectures on Delta Lake, governed in Unity Catalog and run as Lakeflow pipelines.
-      - title: GxP & data integrity
-        text: Validated, auditable pipelines built around ALCOA+ principles, end-to-end lineage and controlled change.
-      - title: Healthcare & life sciences
-        text: Clinical, quality and operational data shaped into something teams can trust and act on.
-      - title: Finance
-        text: Governed, reconciled data for reporting where every number has to tie out.
+    # Questions an auditor asks, each linking to the part of a post that
+    # answers it. `post` is the post's path; `anchor` is a heading id in it.
+    # Only list questions a published post answers.
+    questions:
+      - q: Is Delta table history your audit trail?
+        post: /posts/gxp-ready-pipelines-on-databricks
+        anchor: start-with-the-system-of-record
+      - q: Show me this record as it was when QA released the lot.
+        post: /posts/gxp-ready-pipelines-on-databricks
+        anchor: 2-build-history-you-can-query
+      - q: Why was this material consumption recorded twice?
+        post: /posts/gxp-ready-pipelines-on-databricks
+        anchor: 3-make-retries-boring
+      - q: Who ran this job last year, and can you still prove it?
+        post: /posts/your-evidence-expires
+        anchor: know-what-ages-out-and-when
 
   socialIcons:
     - name: github
