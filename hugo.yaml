@@ -54,12 +54,15 @@ params:
   # Homepage hero (layouts/_partials/home_info.html).
   hero:
     role: Lead Data Engineer
-    kicker: Databricks · GxP · Life Sciences · Finance
+    # Optional line beside the role chip. Left out: the headline and the
+    # Domains entry below already name the platform and industries.
+    # kicker: Databricks · GxP · Life Sciences · Finance
     title: Databricks lakehouses for GxP and finance, *built* to answer auditors.
     lead: >
-      I build **Databricks lakehouses** for healthcare, life sciences and
-      finance, where every pipeline has to be correct, traceable and
-      audit-ready. I go looking for the hardest problem in the room.
+      I work with healthcare, life sciences and finance teams, where every
+      pipeline has to be correct, traceable and ready for inspection. Each
+      post here starts from **an auditor's question** and answers it with
+      configuration tested in a real workspace.
     # Portrait under assets/, rendered in greyscale and blended into the page.
     # Leave empty to show a generative study (assets/js/hero-art.js) instead.
     image: images/portrait.jpg
@@ -67,7 +70,7 @@ params:
       - label: Platform
         value: Databricks Lakehouse
       - label: Domains
-        value: GxP · HCLS · Finance
+        value: GxP · Life sciences · Finance
       - label: Method
         items:
           - name: ALCOA+ mapped, tested in a workspace
