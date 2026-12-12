@@ -25,7 +25,3 @@ If there's a messy migration, a compliance puzzle or a pipeline nobody wants to 
 {{< writing >}}
 
 {{< contact >}}
-
-## Colophon
-
-This site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod/) theme, set in Instrument Serif, Inter and JetBrains Mono.
