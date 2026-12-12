@@ -19,4 +19,8 @@ I hunger for a challenge and I'm always learning. If there's a messy migration, 
 
 ## Say hello
 
-Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or follow the writing via [RSS](/subscribe/).
+Find me on [GitHub](https://github.com/LordParmer) or [LinkedIn](https://www.linkedin.com/in/ethan-parmer-mba-mha-chbap-a99718126/), or [subscribe](/subscribe/) to new posts.
+
+## Colophon
+
+This site is built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod/) theme, set in Instrument Serif, Inter and JetBrains Mono.

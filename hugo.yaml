@@ -62,6 +62,10 @@ params:
     # Portrait under assets/, rendered in greyscale and blended into the page.
     # Leave empty to show a generative study (assets/js/hero-art.js) instead.
     image: images/portrait.jpg
+    # Primary button: the post to start with, named in the label.
+    start:
+      label: Start with the ALCOA+ map
+      post: /posts/gxp-ready-pipelines-on-databricks
     # Credentials shown under the hero text, strongest first. Each url should
     # open the issuer's verification page.
     proof:
@@ -71,22 +75,6 @@ params:
           url: https://credentials.databricks.com/b8526e24-0e87-48e7-bc34-ff44e60a5bce
         - name: Data Engineer Associate
           url: https://credentials.databricks.com/7e143d93-24df-4276-bd68-521dfd63f1c9
-    # Questions an auditor asks, each linking to the part of a post that
-    # answers it. `post` is the post's path; `anchor` is a heading id in it.
-    # Only list questions a published post answers.
-    questions:
-      - q: Is Delta table history your audit trail?
-        post: /posts/gxp-ready-pipelines-on-databricks
-        anchor: start-with-the-system-of-record
-      - q: Show me this record as it was when QA released the lot.
-        post: /posts/gxp-ready-pipelines-on-databricks
-        anchor: 2-build-history-you-can-query
-      - q: Why was this material consumption recorded twice?
-        post: /posts/gxp-ready-pipelines-on-databricks
-        anchor: 3-make-retries-boring
-      - q: Who ran this job last year, and can you still prove it?
-        post: /posts/your-evidence-expires
-        anchor: know-what-ages-out-and-when
 
   socialIcons:
     - name: github
@@ -112,6 +100,6 @@ menu:
       url: /about/
       weight: 30
     - identifier: rss
-      name: RSS
+      name: Subscribe
       url: /subscribe/
       weight: 40

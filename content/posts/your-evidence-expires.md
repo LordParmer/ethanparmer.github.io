@@ -4,6 +4,13 @@ date: 2026-11-22
 draft: false
 tags: [databricks, gxp, data-integrity, unity-catalog, audit-trail]
 description: "Databricks telemetry ages out on its own schedule. How to capture, protect and rehearse an audit-evidence layer you own."
+# Auditor questions this post answers, shown under it on the home page.
+# Each anchor is the id of the heading that answers it.
+questions:
+  - q: Who ran this job last year, and can you still prove it?
+    anchor: know-what-ages-out-and-when
+  - q: Which code was the job running when it wrote that correction?
+    anchor: capture-run-context-the-platform-doesnt
 ---
 
 An inspector is reviewing an out-of-specification investigation from early last year. The data part goes fine. Bronze is append-only, and the SCD Type 2 history table shows the record as it was at release, as described in [my ALCOA+ map]({{< relref "gxp-ready-pipelines-on-databricks.md" >}}). Then comes the follow-up: *which job wrote that correction, what code was it running, and who changed the job the week before?*
