@@ -1,4 +1,6 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+{{- /* Fonts are self-hosted (@font-face in assets/css/extended/custom.css).
+  Preload the two faces the first screen needs: the serif headline and the
+  body sans, latin subset. */}}
+<link rel="preload" href="{{ "fonts/instrument-serif-400-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- partialCached "brand-images.html" . "brand-images" }}

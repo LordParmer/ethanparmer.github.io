@@ -3,6 +3,7 @@ title: Projects
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
+hiddenInRss: true
 ---
 
 Things I've built. Each one links to its code or a write-up.

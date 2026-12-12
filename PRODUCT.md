@@ -40,7 +40,7 @@ Databricks writing from someone who builds lakehouses under GxP and financial re
 - Current pages: home (hero, info strip, focus areas), Posts, Projects, About, Search, RSS.
 - Every post gets generated artwork from `tools/post_art.py`, seeded by slug with a colour per tag, used for the post card, post header and share image. The deploy workflow regenerates missing art.
 - `{{< callout >}}` shortcode exists for in-post callouts.
-- Pages load Instrument Serif, Inter and JetBrains Mono from Google Fonts (`layouts/_partials/extend_head.html`); the TTFs in `assets/fonts/` are used only to render generated images. Self-hosting the web fonts and a first load under 100 KB are planned.
+- Pages load Instrument Serif, Inter and JetBrains Mono, self-hosted as WOFF2 in `static/fonts/` (`@font-face` in `assets/css/extended/custom.css`); the TTFs in `assets/fonts/` are used only to render generated images. A first load under 100 KB is planned.
 - Planned, not yet built: a multi-chapter "GxP on Databricks" guide; reference pages (Unity Catalog permissions cheat sheet, history-retention table settings, an audit-log query library); small interactive tools such as a retention checker; a monthly "release notes, explained for regulated teams" digest with an email newsletter; a public repo of deployment templates; a talks and community page.
 - Undecided: newsletter provider; whether light mode stays (and if so, as a designed "print edition") or the site goes dark-only.
 
